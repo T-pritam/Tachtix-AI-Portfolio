@@ -55,14 +55,25 @@
     <main id="top">
       <!-- Hero -->
       <section class="hero" id="hero">
+        <div class="hero__light" aria-hidden="true"><span class="beam"></span><span class="beam beam--2"></span></div>
+
         <div class="hero__copy">
-          <p class="eyebrow hero__eyebrow"><span class="pulse"></span>Product engineering studio</p>
-          <h1 class="hero__title" data-split>
-            We build the software real businesses <em class="grad">run on.</em>
+          <a class="hero__pill" href="#work">
+            <span class="hero__logos" aria-hidden="true">
+              <img src="/projects/tach-logo.png" alt="" /><img src="/projects/un-logo.png" alt="" /><img src="/projects/aem-logo.png" alt="" /><img src="/projects/build-coin.png" alt="" />
+            </span>
+            <span><b>8 ecosystems</b> shipped<span class="opt"> across 3 countries</span></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
+
+          <h1 class="hero__title" aria-label="We engineer the software behind real businesses.">
+            <span class="hl" aria-hidden="true"><span>We engineer the software</span></span>
+            <span class="hl" aria-hidden="true"><span>behind <span class="rot" id="heroRot"><em class="grad is-on">great cafés.</em><em class="grad">modern gyms.</em><em class="grad">hotel groups.</em><em class="grad">busy kitchens.</em><em class="grad">quick commerce.</em><em class="grad">hiring platforms.</em></span></span></span>
           </h1>
+
           <p class="hero__lede">
-            From cafés and gyms to hotel groups and hiring marketplaces — Tachtix AI designs, builds and ships
-            complete product ecosystems: apps, web platforms, backends and the intelligence on top.
+            Tachtix AI is a product engineering studio. We design, build and run complete ecosystems — apps,
+            web platforms, realtime backends and the intelligence on top.
           </p>
           <div class="hero__cta">
             <a class="btn btn--primary magnetic" href="#work"><span>See our work</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
@@ -70,30 +81,10 @@
           </div>
         </div>
 
-        <div class="hero__stage" aria-hidden="true">
-          <div class="stage__ring"></div>
-          <div class="float glass float--a" data-depth="0.9">
-            <div class="float__head"><i style="--c:#dcc08e"></i>Table 12<span>Live</span></div>
-            <div class="float__row"><b>Flat white ×2</b><em>Preparing</em></div>
-            <div class="float__row"><b>Avocado toast</b><em class="ok">Ready</em></div>
-            <div class="float__bar"><span></span></div>
-          </div>
-          <div class="float glass float--b" data-depth="1.6">
-            <div class="float__qr"></div>
-            <div><strong>Member check-in</strong><small>Gate A · access granted</small></div>
-          </div>
-          <div class="float glass float--c" data-depth="1.2">
-            <small>Match found</small>
-            <strong>Front office · 92%</strong>
-            <div class="float__chips"><span>Role</span><span>Ladder</span><span>Locality</span></div>
-          </div>
-          <div class="float glass float--d" data-depth="2">
-            <svg viewBox="0 0 120 44" preserveAspectRatio="none"><path d="M0 36 C18 34 22 20 38 22 S60 34 74 18 S100 10 120 4" /></svg>
-            <small>Bookings · this week</small>
-          </div>
+        <div class="showcase" aria-hidden="true">
+          <span class="showcase__horizon"></span>
+          <div class="showcase__tilt" id="heroTilt"><div class="showcase__rail" id="heroRail"></div></div>
         </div>
-
-        <a class="hero__scroll" href="#services" aria-label="Scroll down"><span></span>Scroll</a>
       </section>
 
       <!-- Capability marquee -->

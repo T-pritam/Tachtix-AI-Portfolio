@@ -9,7 +9,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
-import { projectVisual } from './mocks.js';
+import { projectVisual, heroPanels } from './mocks.js';
 import { site, stats, services, projects, process, capabilities, tech } from './data.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -29,6 +29,18 @@ const icons = {
   pay: '<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/>',
   device: '<rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M8 20h8M12 16v4M8 10l2 2 4-4"/>',
 };
+
+const accentOf = Object.fromEntries(projects.map((p) => [p.name, p.accent]));
+const panelHTML = (p) => `
+  <figure class="hp hp--${p.kind}" style="--accent:${accentOf[p.name] || '#dcc08e'}">
+    <div class="hp__frame">${p.kind === 'web' ? '<div class="hp__bar"><i></i><i></i><i></i></div>' : ''}
+      <div class="hp__view"><div class="hp__inner">${p.html}</div></div>
+    </div>
+    <figcaption><b>${p.name}</b><span>${p.label}</span></figcaption>
+  </figure>`;
+// Two copies so the rail can loop seamlessly.
+$('#heroRail').innerHTML = [...heroPanels, ...heroPanels].map(panelHTML).join('');
+$$('#heroRail img').forEach((img) => { img.loading = 'eager'; });
 
 $('#capMarquee').innerHTML = [...capabilities, ...capabilities].map((c) => `<span>${c}</span>`).join('');
 
@@ -150,17 +162,83 @@ function splitHeading(el) {
 }
 
 function intro() {
-  const title = splitHeading($('.hero__title'));
   const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
   tl.from('.nav', { yPercent: -160, opacity: 0, duration: 1 }, 0)
-    .from('.hero__eyebrow', { y: 20, opacity: 0, duration: 0.8 }, 0.1)
-    .from(title.lines, { yPercent: 115, duration: 1.2, stagger: 0.1 }, 0.15)
-    .from('.hero__lede', { y: 26, opacity: 0, duration: 1 }, 0.55)
-    .from('.hero__cta .btn', { y: 26, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.7)
-    .from('.stage__ring', { scale: 0.6, opacity: 0, duration: 1.6, ease: 'expo.out' }, 0.3)
-    .from('.float', { y: 70, opacity: 0, scale: 0.9, duration: 1.2, stagger: 0.12, clearProps: 'scale' }, 0.5)
-    .from('.hero__scroll', { opacity: 0, duration: 1 }, 1.2);
+    .from('.beam', { scaleY: 0, opacity: 0, duration: 1.8, ease: 'expo.out', stagger: 0.15 }, 0)
+    .from('.hero__pill', { y: 24, opacity: 0, scale: 0.94, duration: 0.9 }, 0.15)
+    .from('.hl > span', { yPercent: 118, duration: 1.25, stagger: 0.12 }, 0.2)
+    .from('.hero__lede', { y: 26, opacity: 0, duration: 1 }, 0.6)
+    .from('.hero__cta .btn', { y: 26, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.72)
+    .from('.showcase__horizon', { yPercent: 18, opacity: 0, duration: 2, ease: 'expo.out' }, 0.35)
+    .from('.showcase__rail', { y: 180, opacity: 0, duration: 1.8, ease: 'expo.out' }, 0.5);
   return tl;
+}
+
+/* Rotating word in the headline: slide the next phrase up and ease the box width to fit it */
+function initRotator() {
+  const box = $('#heroRot');
+  const words = $$('em', box);
+  let i = 0;
+  const fit = (el) => gsap.set(box, { width: el.offsetWidth });
+  fit(words[0]);
+  window.addEventListener('resize', () => fit(words[i]));
+  if (reduced) return;
+  const next = () => {
+    const cur = words[i];
+    i = (i + 1) % words.length;
+    const nxt = words[i];
+    gsap.timeline({ onComplete: () => gsap.delayedCall(2.2, next) })
+      .to(cur, { yPercent: -100, opacity: 0, filter: 'blur(6px)', duration: 0.6, ease: 'power3.in' }, 0)
+      .add(() => { cur.classList.remove('is-on'); nxt.classList.add('is-on'); }, 0.6)
+      .to(box, { width: nxt.offsetWidth, duration: 0.7, ease: 'power3.inOut' }, 0.2)
+      .fromTo(nxt, { yPercent: 100, opacity: 0, filter: 'blur(6px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 0.8, ease: 'power3.out' }, 0.55);
+  };
+  gsap.delayedCall(2.6, next);
+}
+
+/* Hero showcase: an endless rail of project screens bent around a curve.
+   Each panel's rotation and depth follow its distance from the centre of the screen. */
+function initShowcase() {
+  const rail = $('#heroRail');
+  const panels = $$('.hp', rail);
+  const state = { x: 0, speed: 1, curve: 1 };
+  let half = 0;
+  let items = [];
+  const measure = () => {
+    half = rail.scrollWidth / 2;
+    items = panels.map((el) => ({ el, c: el.offsetLeft + el.offsetWidth / 2 }));
+  };
+  measure();
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+
+  const render = () => {
+    const vw = window.innerWidth;
+    const span = Math.max(vw * 0.62, 520);
+    rail.style.transform = `translate3d(${state.x}px,0,0)`;
+    items.forEach(({ el, c }) => {
+      const d = gsap.utils.clamp(-1.6, 1.6, (c + state.x - vw / 2) / span);
+      const k = state.curve;
+      el.style.transform = `translateZ(${(-(Math.abs(d) ** 1.6) * 260 * k).toFixed(1)}px) rotateY(${(-d * 30 * k).toFixed(2)}deg)`;
+    });
+  };
+
+  let active = true;
+  ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top', onToggle: (self) => (active = self.isActive) });
+  gsap.ticker.add((t, dt) => {
+    if (!active || !half) return;
+    state.x -= 0.045 * dt * state.speed;
+    if (state.x <= -half) state.x += half;
+    render();
+  });
+  render();
+
+  // Slow down while hovered
+  const tilt = $('#heroTilt');
+  const slow = gsap.quickTo(state, 'speed', { duration: 0.8, ease: 'power2.out' });
+  tilt.addEventListener('pointerenter', () => slow(0.25));
+  tilt.addEventListener('pointerleave', () => slow(1));
+  return state;
 }
 
 function initScroll() {
@@ -170,12 +248,14 @@ function initScroll() {
   gsap.to('.orb--c', { x: '8vw', y: '-12vh', duration: 18, repeat: -1, yoyo: true, ease: 'sine.inOut' });
   gsap.to('.ambient', { '--shift': 1, ease: 'none', scrollTrigger: { scrub: true } });
 
-  // Floating hero cards: idle bob + scroll parallax
-  $$('.float').forEach((el, i) => {
-    gsap.to(el, { yPercent: i % 2 ? 8 : -8, duration: 3 + i * 0.6, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-  });
-  gsap.to('.hero__stage', { yPercent: -14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.hero__copy', { yPercent: 10, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  // Hero: the curved rail flattens and rises to meet the reader as they scroll
+  const show = initShowcase();
+  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 30%', scrub: 0.6 } })
+    .fromTo('#heroTilt', { rotateX: 24, scale: 0.92 }, { rotateX: 0, scale: 1.06, ease: 'none' }, 0)
+    .to(show, { curve: 0.25, ease: 'none' }, 0)
+    .to('.hero__copy', { yPercent: -18, opacity: 0, ease: 'none' }, 0)
+    .to('.beam', { opacity: 0.3, ease: 'none' }, 0)
+    .to('.showcase__horizon', { yPercent: -6, ease: 'none' }, 0);
 
   // Nav hide / show on scroll direction
   const nav = $('#nav');
@@ -294,18 +374,6 @@ function initScroll() {
 function initPointer() {
   if (!finePointer) return;
 
-  // Hero cards parallax with the pointer
-  const hero = $('.hero');
-  const movers = $$('.float').map((el) => ({
-    d: +el.dataset.depth,
-    x: gsap.quickTo(el, 'x', { duration: 0.9, ease: 'power3' }),
-    r: gsap.quickTo(el, 'rotationY', { duration: 0.9, ease: 'power3' }),
-  }));
-  hero.addEventListener('pointermove', (e) => {
-    const nx = e.clientX / window.innerWidth - 0.5;
-    movers.forEach((m) => { m.x(nx * 34 * m.d); m.r(nx * 8); });
-  });
-
   // 3D tilt on project mockups
   $$('.project__visual').forEach((el) => {
     const mock = $('.mock', el);
@@ -335,6 +403,7 @@ function initPointer() {
 /* ───────── Boot ───────── */
 async function boot() {
   if (reduced) {
+    initRotator();
     document.body.classList.remove('is-loading');
     return; // static, fully readable page
   }
@@ -350,6 +419,7 @@ async function boot() {
   await Promise.all([loading, Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))])]);
 
   window.scrollTo(0, 0);
+  initRotator();
   initScroll();
   initPointer();
 

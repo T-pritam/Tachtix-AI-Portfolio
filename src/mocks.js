@@ -229,3 +229,23 @@ const visuals = {
 };
 
 export const projectVisual = (name) => (visuals[name] ? visuals[name]() : '');
+
+// Screens for the hero showcase rail: web screens are 760×476, phone screens 332×708.
+export const heroPanels = [
+  { kind: 'web', name: 'Maison de Build', label: 'Landing site', html: shot('mdb-web.jpg', '') },
+  { kind: 'phone', name: 'Tach', label: 'Customer app', html: tachHome },
+  { kind: 'web', name: '5th Element Café', label: 'Kitchen display', html: cafeKds },
+  { kind: 'phone', name: 'Album Hotels', label: 'Mobile booking', html: albumPhone },
+  { kind: 'web', name: 'Truviews', label: 'Web app', html: shot('truviews-web.jpg', '') },
+  { kind: 'phone', name: 'Maison de Build', label: 'Member app', html: buildHome },
+  { kind: 'web', name: 'Staffkey', label: 'Employer console', html: skSearch },
+  { kind: 'phone', name: 'Urban Nawab', label: 'QR menu', html: unMenu },
+  { kind: 'web', name: 'AEM Energy', label: 'Marketing site', html: shot('aem-web.jpg', '') },
+  { kind: 'phone', name: 'Staffkey', label: 'Candidate app', html: shot('staffkey-phone.png', '') },
+  { kind: 'web', name: 'Album Hotels', label: 'Group site', html: albumHome },
+  { kind: 'phone', name: 'Tach', label: 'Live tracking', html: tachTrack },
+  { kind: 'web', name: 'Urban Nawab', label: 'Kitchen tickets', html: unKitchen },
+  { kind: 'phone', name: 'AEM Energy', label: 'Eligibility quiz', html: aemQuiz },
+  { kind: 'phone', name: 'Truviews', label: 'Mobile app', html: shot('truviews-phone.jpg', '') },
+  { kind: 'phone', name: '5th Element Café', label: 'Table ordering', html: cafeMenu },
+];
