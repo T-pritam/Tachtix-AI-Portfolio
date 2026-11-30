@@ -37,7 +37,7 @@ $('#stats').innerHTML = stats
 $('#servicesGrid').innerHTML = services
   .map(
     (s, i) => `
-  <article class="service glass" data-spot>
+  <article class="service glass">
     <span class="service__num">${pad(i + 1)}</span>
     <div class="service__icon"><svg viewBox="0 0 24 24">${icons[s.icon]}</svg></div>
     <h3>${s.title}</h3>
@@ -292,16 +292,6 @@ function initScroll() {
 function initPointer() {
   if (!finePointer) return;
 
-  // Soft glow following the cursor
-  const cursor = $('.cursor');
-  const cx = gsap.quickTo(cursor, 'x', { duration: 0.6, ease: 'power3' });
-  const cy = gsap.quickTo(cursor, 'y', { duration: 0.6, ease: 'power3' });
-  window.addEventListener('pointermove', (e) => {
-    cx(e.clientX);
-    cy(e.clientY);
-    gsap.to(cursor, { opacity: 1, duration: 0.4, overwrite: 'auto' });
-  }, { passive: true });
-
   // Hero cards parallax with the pointer
   const hero = $('.hero');
   const movers = $$('.float').map((el) => ({
@@ -312,15 +302,6 @@ function initPointer() {
   hero.addEventListener('pointermove', (e) => {
     const nx = e.clientX / window.innerWidth - 0.5;
     movers.forEach((m) => { m.x(nx * 34 * m.d); m.r(nx * 8); });
-  });
-
-  // Spotlight on glass cards
-  $$('[data-spot]').forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      el.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
   });
 
   // 3D tilt on project mockups

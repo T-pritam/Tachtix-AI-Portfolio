@@ -57,7 +57,7 @@ export const projects = [
   {
     name: 'Maison de Build',
     category: 'Fitness & lifestyle',
-    accent: '#FF7A3D',
+    accent: '#D98C5F',
     summary:
       'A complete operating system for a premium gym: the member app, the trainer app, a gaming zone, and an AI layer beside it all.',
     points: [
@@ -73,7 +73,7 @@ export const projects = [
   {
     name: '5th Element Café',
     category: 'Food & beverage',
-    accent: '#B794F6',
+    accent: '#C7A6C9',
     summary:
       'Scan the table, order, pay, and watch it arrive. A QR ordering ecosystem that connects guests, chefs and captains in real time.',
     points: [
@@ -89,7 +89,7 @@ export const projects = [
   {
     name: 'Urban Nawab',
     category: 'Restaurant operations',
-    accent: '#FF5D73',
+    accent: '#CF8A84',
     summary:
       'Front of house to back office for a restaurant in Oman — one platform for the counter, the kitchen, the ledger and the guest.',
     points: [
@@ -105,7 +105,7 @@ export const projects = [
   {
     name: 'Tach',
     category: 'Food delivery marketplace',
-    accent: '#7C8CFF',
+    accent: '#93A6CC',
     summary:
       'A three-sided delivery marketplace — customers, restaurants and riders — coordinated by a single realtime backend.',
     points: [
@@ -121,7 +121,7 @@ export const projects = [
   {
     name: 'Staffkey',
     category: 'Hiring marketplace',
-    accent: '#5EEAD4',
+    accent: '#9CBFB4',
     summary:
       'Hospitality hiring, rebuilt around matching. Candidates upload a resume; employers find the right person by role, ladder and locality.',
     points: [
@@ -137,7 +137,7 @@ export const projects = [
   {
     name: 'Album Hotels',
     category: 'Hospitality platform',
-    accent: '#D9B382',
+    accent: '#D9BE8E',
     summary:
       'One platform for a hotel group: the group site, four brand sites, every property — with direct booking built in.',
     points: [
@@ -153,7 +153,7 @@ export const projects = [
   {
     name: 'Truviews',
     category: 'Consumer reviews',
-    accent: '#FACC15',
+    accent: '#D6B25E',
     summary:
       'An India-wide review platform for places, products and services — where honest opinions earn points and unlock offers.',
     points: [
@@ -169,7 +169,7 @@ export const projects = [
   {
     name: 'AEM Energy',
     category: 'Energy & sustainability',
-    accent: '#4ADE80',
+    accent: '#A3BF8F',
     summary:
       'A conversion-focused website for an accredited energy-upgrade provider in Victoria, Australia — built around two interactive tools.',
     points: [
