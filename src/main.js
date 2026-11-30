@@ -3,11 +3,13 @@ import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import '@fontsource/instrument-serif/400-italic.css';
 import './style.css';
+import './mocks.css';
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
+import { projectVisual } from './mocks.js';
 import { site, stats, services, projects, process, capabilities, tech } from './data.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -59,16 +61,7 @@ const projectHTML = (p, i) => `
     </div>
     <div class="project__visual" aria-hidden="true">
       <span class="project__index">${pad(i + 1)}</span>
-      <div class="mock">
-        <div class="mock__web">
-          <div class="mock__bar"><i></i><i></i><i></i><span>${p.mock.web}</span></div>
-          <div class="mock__grid"><div></div><div></div><div></div><div></div><div></div></div>
-        </div>
-        <div class="mock__phone">
-          <strong>${p.mock.app}</strong>
-          ${p.mock.rows.map((r) => `<p>${r}</p>`).join('')}
-        </div>
-      </div>
+      <div class="mock"><div class="mock__stage">${projectVisual(p.name)}</div></div>
     </div>
   </article>`;
 
@@ -91,6 +84,15 @@ $('#mailBtn').href = `mailto:${site.email}`;
 $('#mailText').textContent = site.email;
 $('#footLoc').textContent = site.location;
 $('#year').textContent = new Date().getFullYear();
+
+/* ───────── Fit each project mockup stage (500×460) to its card ───────── */
+const fitStage = new ResizeObserver((entries) => {
+  entries.forEach(({ target, contentRect: r }) => {
+    const s = Math.min((r.width - 16) / 500, (r.height - 28) / 460, 1.2);
+    target.style.setProperty('--s', Math.max(0.3, s).toFixed(3));
+  });
+});
+$$('.project__visual').forEach((el) => fitStage.observe(el));
 
 /* ───────── Smooth scroll ───────── */
 let lenis = null;

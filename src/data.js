@@ -68,7 +68,6 @@ export const projects = [
     ],
     surfaces: ['Member app', 'Trainer app', 'Admin app', 'Landing site', 'Windows agent', 'API'],
     stack: ['React Native', 'Node.js', 'PostgreSQL', 'Socket.io', 'Razorpay', '.NET 8'],
-    mock: { web: 'Trainer dashboard', app: 'Membership', rows: ['Check-in · Gate A', 'Build Coins · 1,240', 'Leg day · 6 exercises'] },
   },
   {
     name: '5th Element Café',
@@ -84,7 +83,6 @@ export const projects = [
     ],
     surfaces: ['Customer app', 'Customer web', 'Staff app', 'API'],
     stack: ['React Native', 'React', 'Fastify', 'Supabase Realtime', 'Razorpay', 'Firebase'],
-    mock: { web: 'Kitchen display', app: 'Your order', rows: ['Table 12 · Preparing', 'Flat white ×2', 'Ready in 4 min'] },
   },
   {
     name: 'Urban Nawab',
@@ -100,23 +98,21 @@ export const projects = [
     ],
     surfaces: ['Customer web', 'Admin web', 'Staff app', 'API'],
     stack: ['React 19', 'React Native', 'Fastify 5', 'Drizzle ORM', 'PostgreSQL'],
-    mock: { web: 'Counter POS', app: 'Menu · القائمة', rows: ['Biryani · Large', 'Add-ons · 2', 'Send on WhatsApp'] },
   },
   {
     name: 'Tach',
-    category: 'Food delivery marketplace',
+    category: 'Quick commerce',
     accent: '#93A6CC',
     summary:
-      'A three-sided delivery marketplace — customers, restaurants and riders — coordinated by a single realtime backend.',
+      'Groceries and daily essentials in minutes, with a food tab alongside — customers, stores and riders coordinated by a single realtime backend.',
     points: [
-      'Customer app with search, cart, wallet and subscriptions',
-      'Vendor app for menus, orders and availability',
-      'Rider app with live delivery tracking and geofencing',
-      'Operations console for the whole network',
+      'Customer app with grocery, food, wallet and daily / weekly / monthly subscriptions',
+      'Vendor app for orders, products, sales analytics and payouts',
+      'Rider app with directions, OTP handover and cash or UPI collection',
+      'Operations console for stores, couriers, orders and reports',
     ],
     surfaces: ['Customer app', 'Vendor app', 'Rider app', 'Admin web', 'API'],
     stack: ['React Native', 'Expo', 'React', 'Fastify', 'Redis', 'WebSockets'],
-    mock: { web: 'Operations console', app: 'Track order', rows: ['Rider · 1.2 km away', 'Picked up 12:41', 'Arriving in 6 min'] },
   },
   {
     name: 'Staffkey',
@@ -132,7 +128,6 @@ export const projects = [
     ],
     surfaces: ['Candidate web', 'Employer web', 'Operator console', 'Landing site'],
     stack: ['Next.js 16', 'TypeScript', 'PostgreSQL', 'GSAP', 'Docker'],
-    mock: { web: 'Employer search', app: 'Match found', rows: ['Front office · 4 yrs', '92% role match', 'Unlock contact'] },
   },
   {
     name: 'Album Hotels',
@@ -148,7 +143,6 @@ export const projects = [
     ],
     surfaces: ['Group site', 'Brand sites', 'Property sites', 'Portals', 'Admin'],
     stack: ['Next.js', 'Payload 3', 'PostgreSQL', 'STAAH', 'Vercel'],
-    mock: { web: 'Property · Rooms', app: 'Booking', rows: ['Deluxe room · 2 nights', 'Corporate rate', 'Confirm stay'] },
   },
   {
     name: 'Truviews',
@@ -164,7 +158,6 @@ export const projects = [
     ],
     surfaces: ['Web app', 'Mobile app', 'API', 'Workers'],
     stack: ['TypeScript', 'PostgreSQL', 'Capacitor', 'OpenAPI', 'Docker'],
-    mock: { web: 'Discover places', app: 'Write a review', rows: ['★★★★★ · Great service', '+50 points earned', 'Offer unlocked'] },
   },
   {
     name: 'AEM Energy',
@@ -180,7 +173,6 @@ export const projects = [
     ],
     surfaces: ['Marketing site', 'Eligibility quiz', 'Calculator'],
     stack: ['Next.js 15', 'React 19', 'Tailwind CSS v4', 'TypeScript'],
-    mock: { web: 'Check eligibility', app: 'Your rebate', rows: ['Heat pump upgrade', 'Stacked incentives', 'Book assessment'] },
   },
 ];
 
