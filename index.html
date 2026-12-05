@@ -35,28 +35,40 @@
             <a class="btn btn--line" href="#contact">Start a project</a>
           </div>
         </div>
-        <div class="hero__stage" id="stage" aria-hidden="true"></div>
-        <p class="hero__clients">In use at Urban Nawab, Maison de Build, Tach, SK Car Lounge, Album Hotels and four more.</p>
+        <div class="hero__stage" id="stage" aria-hidden="true">
+          <div class="hero__tip" id="heroTip"><b></b><span>Open project</span></div>
+        </div>
+        <div class="hero__foot">
+          <p class="hero__clients">In use at Urban Nawab, Maison de Build, Tach, SK Car Lounge, Album Hotels and four more.</p>
+          <p class="hero__hint" id="heroHint">Drag the screens to spin them. Click one to open the project.</p>
+        </div>
       </section>
 
-      <section class="work" id="work" aria-labelledby="workTitle">
-        <div class="wrap work__head">
-          <h2 id="workTitle">Selected work</h2>
-          <p>Each one is a full system: the screens customers see, the tools staff use, and one backend under both.</p>
+      <section class="stats" aria-label="Studio in numbers">
+        <div class="wrap stats__row" id="statsRow">
+          <canvas class="stats__canvas" id="statsCanvas" aria-hidden="true"></canvas>
         </div>
+      </section>
+
+      <section class="work" id="work" aria-label="Work">
         <div class="wrap" id="cases"></div>
       </section>
 
-      <section class="paper" id="services" aria-labelledby="servicesTitle">
+      <section class="services" id="services" aria-labelledby="servicesTitle">
+        <div class="wrap services__grid">
+          <h2 id="servicesTitle">What we take on</h2>
+          <ul class="services__list" id="servicesList"></ul>
+          <figure class="services__preview" id="servicesPreview" aria-hidden="true">
+            <div class="services__frame"></div>
+            <figcaption></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="process" id="process" aria-labelledby="processTitle">
         <div class="wrap">
-          <div class="split">
-            <h2 id="servicesTitle">What we take on</h2>
-            <ul class="services" id="services-list"></ul>
-          </div>
-          <div class="split" id="process">
-            <h2>How a project runs</h2>
-            <ol class="steps" id="steps"></ol>
-          </div>
+          <h2 id="processTitle">How a project runs</h2>
+          <ol class="steps" id="steps"><li class="steps__line" aria-hidden="true"><span id="stepsFill"></span></li></ol>
           <p class="tools" id="tools"></p>
         </div>
       </section>
@@ -73,9 +85,11 @@
     <footer class="footer">
       <div class="wrap footer__row">
         <a class="wordmark" href="#top">tachtix<span>ai</span></a>
+        <nav aria-label="Footer"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
         <p id="loc"></p>
-        <p>© <span id="year"></span> Tachtix AI</p>
       </div>
+      <div class="footer__word" aria-hidden="true">tachtix</div>
+      <p class="wrap footer__legal">© <span id="year"></span> Tachtix AI. All rights reserved.</p>
     </footer>
 
     <script type="module" src="/src/main.js"></script>

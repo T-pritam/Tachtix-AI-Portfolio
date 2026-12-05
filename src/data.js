@@ -62,7 +62,7 @@ export const projects = [
     phones: ['sk-car-lounge-phone'],
   },
   {
-    name: '5th Element Café',
+    name: 'Build Cafe',
     sector: 'Café',
     place: 'India',
     line: 'Guests scan, order and pay; the kitchen sees it instantly.',
@@ -118,13 +118,21 @@ export const projects = [
   },
 ];
 
+// `shot` is a screenshot from /public/work shown beside the service; `from` names the project it comes from.
 export const services = [
-  { title: 'Mobile apps', text: 'Customer, staff and partner apps for iOS and Android.' },
-  { title: 'Websites and web platforms', text: 'Marketing sites, booking engines and admin consoles.' },
-  { title: 'Backends and realtime', text: 'One API behind every screen: orders, payments, live status.' },
-  { title: 'AI features', text: 'Resume parsing, matching and assistants inside your product.' },
-  { title: 'Payments and integrations', text: 'Razorpay, channel managers, WhatsApp and access control.' },
-  { title: 'Hardware on the floor', text: 'Kitchen displays, BLE gates and lockers, kiosk software.' },
+  { title: 'Mobile apps', text: 'Customer, staff and partner apps for iOS and Android.', shot: 'tach-phone', from: 'Tach', phone: true },
+  { title: 'Websites and web platforms', text: 'Marketing sites, booking engines and admin consoles.', shot: 'album-web', from: 'Album Hotels' },
+  { title: 'Backends and realtime', text: 'One API behind every screen: orders, payments, live status.', shot: 'urban-nawab-web', from: 'Urban Nawab' },
+  { title: 'AI features', text: 'Resume parsing, matching and assistants inside your product.', shot: 'staffkey-web', from: 'Staffkey' },
+  { title: 'Payments and wallets', text: 'Razorpay checkout, loyalty coins and wallets, WhatsApp updates.', shot: 'maison-de-build-phone', from: 'Maison de Build', phone: true },
+  { title: 'Hardware on the floor', text: 'Kitchen displays, BLE gates and lockers, kiosk software.', shot: 'kitchen-display-web', from: 'Build Cafe' },
+];
+
+// Shown as particle numbers below the hero.
+export const stats = [
+  { value: 9, label: 'products in daily use' },
+  { value: 26, label: 'codebases written and maintained' },
+  { value: 3, label: 'countries: India, Oman and Australia' },
 ];
 
 export const process = [

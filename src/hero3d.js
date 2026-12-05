@@ -1,15 +1,20 @@
-// Hero scene: the studio's real product screens, arranged on a slowly turning ring.
+// Hero scene: the studio's real product screens on a turning ring.
+// Drag to spin (with momentum), hover to lift a screen, click to open that project.
 // Rendered only while the hero is on screen and the tab is visible.
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, PlaneGeometry, ShaderMaterial,
-  TextureLoader, SRGBColorSpace, DoubleSide, Vector2, LinearMipmapLinearFilter,
+  TextureLoader, SRGBColorSpace, DoubleSide, Vector2, LinearMipmapLinearFilter, Raycaster,
 } from 'three';
 
 const SCREENS = [
-  ['urban-nawab-web', 'web'], ['tach-phone', 'phone'], ['sk-car-lounge-web', 'web'], ['fifth-element-phone', 'phone'],
-  ['album-web', 'web'], ['maison-de-build-phone', 'phone'], ['fifth-element-web', 'web'], ['urban-nawab-phone', 'phone'],
-  ['truviews-web', 'web'], ['tach-2-phone', 'phone'], ['staffkey-web', 'web'], ['sk-car-lounge-phone', 'phone'],
-  ['aem-web', 'web'], ['album-phone', 'phone'],
+  ['urban-nawab-web', 'web', 'Urban Nawab'], ['tach-phone', 'phone', 'Tach'],
+  ['sk-car-lounge-web', 'web', 'SK Car Lounge'], ['fifth-element-phone', 'phone', 'Build Cafe'],
+  ['album-web', 'web', 'Album Hotels'], ['maison-de-build-phone', 'phone', 'Maison de Build'],
+  ['aem-web', 'web', 'AEM Energy'], ['urban-nawab-phone', 'phone', 'Urban Nawab'],
+  ['fifth-element-web', 'web', 'Build Cafe'], ['tach-2-phone', 'phone', 'Tach'],
+  ['truviews-web', 'web', 'Truviews'], ['sk-car-lounge-phone', 'phone', 'SK Car Lounge'],
+  ['staffkey-web', 'web', 'Staffkey'], ['aem-phone', 'phone', 'AEM Energy'],
+  ['maison-de-build-web', 'web', 'Maison de Build'], ['album-phone', 'phone', 'Album Hotels'],
 ];
 
 const vert = /* glsl */ `
@@ -27,6 +32,7 @@ const frag = /* glsl */ `
   uniform vec2 size;
   uniform float radius;
   uniform float ready;
+  uniform float lift;
   varying vec2 vUv;
   varying float vDepth;
   float sdRound(vec2 p, vec2 b, float r) {
@@ -46,22 +52,23 @@ const frag = /* glsl */ `
     } else {
       c = base + texture2D(map, vec2(1.0 - vUv.x, vUv.y)).rgb * 0.06 * ready;
     }
-    // thin light rim
-    c += vec3(0.5) * (1.0 - smoothstep(0.0, 0.012, abs(d))) * 0.35;
-    // cards further back sink into the page
+    // rim: thin and pale, turning gold on the hovered screen
+    float rim = 1.0 - smoothstep(0.0, 0.012 + lift * 0.01, abs(d));
+    c += mix(vec3(0.5), vec3(0.85, 0.66, 0.33) * 1.6, lift) * rim * (0.35 + lift * 0.65);
     float fog = smoothstep(5.2, 9.5, vDepth);
     c = mix(c, vec3(0.0035, 0.004, 0.005), fog * 0.9);
     gl_FragColor = vec4(c, alpha);
     #include <colorspace_fragment>
   }`;
 
-export function mountHero(el, { reduced = false } = {}) {
+export function mountHero(el, { reduced = false, onHover = () => {}, onSelect = () => {} } = {}) {
   const small = window.innerWidth < 760;
-  const screens = small ? SCREENS.slice(0, 10) : SCREENS;
+  const screens = small ? SCREENS.slice(0, 12) : SCREENS;
 
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75));
-  el.appendChild(renderer.domElement);
+  const canvas = renderer.domElement;
+  el.prepend(canvas);
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(30, 1, 0.1, 50);
@@ -71,45 +78,46 @@ export function mountHero(el, { reduced = false } = {}) {
   scene.add(tilt);
   tilt.rotation.set(0.16, 0, -0.09);
 
-  // Lay the cards around a circle sized to fit them with even gaps.
-  const H = 1;
   const dims = screens.map(([, kind]) => (kind === 'web' ? [1.6, 1.0] : [1.24 * (390 / 844), 1.24]));
   const gap = 0.2;
   const arc = dims.reduce((s, [w]) => s + w + gap, 0);
   const R = arc / (Math.PI * 2);
   const loader = new TextureLoader();
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
-  const mats = [];
+  const cards = [];
   let along = 0;
 
-  screens.forEach(([name], i) => {
+  screens.forEach(([file, , name], i) => {
     const [w, h] = dims[i];
     const theta = ((along + w / 2) / arc) * Math.PI * 2;
     along += w + gap;
     const mat = new ShaderMaterial({
       vertexShader: vert,
       fragmentShader: frag,
-      uniforms: { map: { value: null }, size: { value: new Vector2(w, h) }, radius: { value: w > 1 ? 0.045 : 0.07 }, ready: { value: 0 } },
+      uniforms: {
+        map: { value: null }, size: { value: new Vector2(w, h) }, radius: { value: w > 1 ? 0.045 : 0.07 },
+        ready: { value: 0 }, lift: { value: 0 },
+      },
       side: DoubleSide,
-      transparent: false,
       alphaToCoverage: true,
     });
-    mats.push(mat);
-    const mesh = new Mesh(new PlaneGeometry(w, h * H), mat);
-    mesh.position.set(Math.sin(theta) * R, Math.sin(theta * 2) * 0.16, Math.cos(theta) * R);
+    const mesh = new Mesh(new PlaneGeometry(w, h), mat);
+    const y = Math.sin(theta * 2) * 0.16;
+    mesh.position.set(Math.sin(theta) * R, y, Math.cos(theta) * R);
     mesh.rotation.y = theta;
+    mesh.userData = { name, theta, y, lift: 0, loadedAt: 0 };
     ring.add(mesh);
-    loader.load(`/work/${name}.webp`, (tex) => {
+    cards.push(mesh);
+    loader.load(`/work/${file}.webp`, (tex) => {
       tex.colorSpace = SRGBColorSpace;
       tex.anisotropy = maxAniso;
       tex.minFilter = LinearMipmapLinearFilter;
       mat.uniforms.map.value = tex;
-      mat.userData.loadedAt = performance.now();
+      mesh.userData.loadedAt = performance.now();
       if (!running) draw();
     });
   });
 
-  // Camera distance keeps the whole ring in frame for the stage's aspect ratio.
   const fit = () => {
     const { width, height } = el.getBoundingClientRect();
     if (!width || !height) return;
@@ -117,37 +125,111 @@ export function mountHero(el, { reduced = false } = {}) {
     camera.aspect = width / height;
     const vFov = (camera.fov * Math.PI) / 180;
     const needH = (R * 2 + 1.4) / 2 / Math.tan(vFov / 2);
-    const needW = needH / Math.min(camera.aspect, 1.6) * (small ? 0.56 : 0.62);
+    const needW = (needH / Math.min(camera.aspect, 1.6)) * (small ? 0.56 : 0.62);
     camera.userData.dist = Math.max(needW, R + (small ? 2.6 : 3.2));
     camera.updateProjectionMatrix();
     if (!running) draw();
   };
   new ResizeObserver(fit).observe(el);
 
-  // Gentle response to the pointer and to scrolling out of the hero.
+  /* ── Interaction ── */
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-  if (window.matchMedia('(pointer: fine)').matches) {
-    window.addEventListener('pointermove', (e) => {
-      pointer.tx = e.clientX / window.innerWidth - 0.5;
-      pointer.ty = e.clientY / window.innerHeight - 0.5;
-    }, { passive: true });
-  }
-
-  const t0 = performance.now();
+  const ndc = new Vector2(9, 9);
+  const ray = new Raycaster();
+  let hovered = null;
+  let drag = null; // { x, y, moved, horizontal }
+  let velocity = 0;
   let angle = -0.9;
+
+  const toNdc = (e) => {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    return r;
+  };
+  const pick = () => {
+    ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObjects(cards, false).find((h) => h.face && h.face.normal && isFront(h.object));
+    return hit ? hit.object : null;
+  };
+  // Only screens facing the viewer can be picked.
+  const isFront = (m) => Math.cos(m.userData.theta + ring.rotation.y) > 0.15;
+
+  window.addEventListener('pointermove', (e) => {
+    pointer.tx = e.clientX / window.innerWidth - 0.5;
+    pointer.ty = e.clientY / window.innerHeight - 0.5;
+  }, { passive: true });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    drag = { x: e.clientX, y: e.clientY, last: e.clientX, moved: 0, horizontal: null, id: e.pointerId };
+    velocity = 0;
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    const r = toNdc(e);
+    if (drag && drag.id === e.pointerId) {
+      const dx = e.clientX - drag.last;
+      drag.moved += Math.abs(dx) + Math.abs(e.clientY - drag.y) * 0.2;
+      if (drag.horizontal === null && drag.moved > 6) {
+        drag.horizontal = Math.abs(e.clientX - drag.x) > Math.abs(e.clientY - drag.y);
+        if (drag.horizontal) canvas.setPointerCapture(e.pointerId);
+      }
+      if (drag.horizontal) {
+        const step = (dx / r.width) * 4.2;
+        angle += step;
+        velocity = step / 0.016;
+        canvas.classList.add('is-dragging');
+      }
+      drag.last = e.clientX;
+    }
+    if (e.pointerType === 'mouse' && !(drag && drag.horizontal)) {
+      const hit = pick();
+      if (hit !== hovered) {
+        hovered = hit;
+        canvas.style.cursor = hit ? 'pointer' : '';
+      }
+      const box = el.getBoundingClientRect();
+      onHover(hovered ? hovered.userData.name : null, e.clientX - box.left, e.clientY - box.top);
+    }
+  });
+  const endDrag = (e) => {
+    if (!drag) return;
+    const wasClick = drag.moved < 6;
+    drag = null;
+    canvas.classList.remove('is-dragging');
+    if (wasClick && e.type === 'pointerup') {
+      toNdc(e);
+      const hit = pick();
+      if (hit) onSelect(hit.userData.name);
+    }
+  };
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('pointerleave', () => {
+    hovered = null;
+    canvas.style.cursor = '';
+    onHover(null);
+  });
+
+  /* ── Frame ── */
+  const t0 = performance.now();
   let last = t0;
   const draw = (now = performance.now()) => {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     const intro = reduced ? 1 : Math.min(1, (now - t0) / 1800);
     const ease = 1 - Math.pow(1 - intro, 4);
-    if (!reduced) angle += dt * (0.07 + (1 - ease) * 0.9);
+    if (!reduced && !drag) {
+      // momentum from a drag, settling back to the idle spin
+      angle += velocity * dt;
+      velocity *= Math.pow(0.04, dt);
+      const idle = hovered ? 0.012 : 0.07;
+      angle += dt * (idle + (1 - ease) * 0.9);
+    }
     pointer.x += (pointer.tx - pointer.x) * 0.05;
     pointer.y += (pointer.ty - pointer.y) * 0.05;
     const scroll = Math.min(1, window.scrollY / window.innerHeight);
 
-    ring.rotation.y = angle + pointer.x * 0.35 + scroll * 0.8;
-    tilt.rotation.x = 0.16 + pointer.y * 0.08;
+    ring.rotation.y = angle + pointer.x * 0.25 + scroll * 0.8;
+    tilt.rotation.x = 0.16 + pointer.y * 0.06;
     tilt.position.y = scroll * 1.1;
     ring.scale.setScalar(0.86 + ease * 0.14);
 
@@ -155,14 +237,19 @@ export function mountHero(el, { reduced = false } = {}) {
     camera.position.set(0, 0.55, dist + scroll * 1.5);
     camera.lookAt(0, 0.05, 0);
 
-    mats.forEach((m) => {
-      if (!m.userData.loadedAt) return;
-      m.uniforms.ready.value = reduced ? 1 : Math.min(1, (now - m.userData.loadedAt) / 600);
+    cards.forEach((m) => {
+      const u = m.userData;
+      const target = m === hovered ? 1 : 0;
+      u.lift += (target - u.lift) * Math.min(1, dt * 10);
+      const r = R + u.lift * 0.35;
+      m.position.set(Math.sin(u.theta) * r, u.y + u.lift * 0.05, Math.cos(u.theta) * r);
+      m.scale.setScalar(1 + u.lift * 0.08);
+      m.material.uniforms.lift.value = u.lift;
+      if (u.loadedAt) m.material.uniforms.ready.value = reduced ? 1 : Math.min(1, (now - u.loadedAt) / 600);
     });
     renderer.render(scene, camera);
   };
 
-  // Only animate while visible.
   let running = false;
   let visible = true;
   let raf = 0;
@@ -183,7 +270,10 @@ export function mountHero(el, { reduced = false } = {}) {
   };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(el);
   document.addEventListener('visibilitychange', update);
-  if (reduced) window.addEventListener('scroll', () => requestAnimationFrame(() => draw()), { passive: true });
+  if (reduced) {
+    window.addEventListener('scroll', () => requestAnimationFrame(() => draw()), { passive: true });
+    canvas.addEventListener('pointermove', () => requestAnimationFrame(() => draw()));
+  }
 
   fit();
   update();
