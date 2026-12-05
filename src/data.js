@@ -1,205 +1,137 @@
-// All site content lives here — edit this file to change copy, projects or contact details.
+// All site content lives here. Edit this file to change copy, projects or contact details.
+//
+// Project template — keep every entry to the same shape and length:
+//   name     the client or product name
+//   sector   what kind of business, in two or three words
+//   place    city or country
+//   line     one sentence, under 12 words: the result, in the client's terms
+//   built    exactly three items, each under 7 words
+//   surfaces the apps and sites we delivered
+//   brand    the client's own brand colour, used as the panel behind the screens
+//   web / phones  screenshots in /public/work
 
 export const site = {
   name: 'Tachtix AI',
-  // TODO: replace with your real contact details before going live.
+  // TODO: replace with the real contact address before going live.
   email: 'hello@example.com',
-  location: 'India · Working worldwide',
+  location: 'India — working with clients in India, Oman and Australia',
 };
-
-export const stats = [
-  { value: 8, suffix: '', label: 'Product ecosystems delivered' },
-  { value: 25, suffix: '', label: 'Codebases designed & built' },
-  { value: 7, suffix: '', label: 'Industries served' },
-  { value: 3, suffix: '', label: 'Countries — India, Oman, Australia' },
-];
-
-export const services = [
-  {
-    icon: 'mobile',
-    title: 'Mobile apps',
-    text: 'Customer, staff and partner apps for iOS and Android — offline-aware, push-enabled and fast on real devices.',
-    tags: ['React Native', 'Expo', 'Capacitor'],
-  },
-  {
-    icon: 'web',
-    title: 'Web platforms',
-    text: 'Marketing sites, booking engines, admin consoles and multi-brand platforms that load quickly and rank well.',
-    tags: ['Next.js', 'React', 'Payload CMS'],
-  },
-  {
-    icon: 'api',
-    title: 'Backends & realtime',
-    text: 'One contract-first API behind every surface: orders, sessions, ledgers and live updates the whole floor can trust.',
-    tags: ['Fastify', 'PostgreSQL', 'Realtime'],
-  },
-  {
-    icon: 'ai',
-    title: 'AI & intelligence',
-    text: 'Resume parsing, matching engines and intelligence layers that sit beside your existing systems — not on top of them.',
-    tags: ['Matching', 'Parsing', 'Insights'],
-  },
-  {
-    icon: 'pay',
-    title: 'Payments & integrations',
-    text: 'Checkout, wallets and loyalty economies, wired into the tools you already run — channel managers, WhatsApp, access control.',
-    tags: ['Razorpay', 'STAAH', 'WhatsApp'],
-  },
-  {
-    icon: 'device',
-    title: 'Devices & operations',
-    text: 'Software that reaches the physical world: kitchen displays, BLE gates and lockers, kiosk agents on gaming PCs.',
-    tags: ['KDS', 'BLE', '.NET'],
-  },
-];
 
 export const projects = [
   {
-    name: 'Maison de Build',
-    category: 'Fitness & lifestyle',
-    accent: '#D98C5F',
-    summary:
-      'A complete operating system for a premium gym: the member app, the trainer app, a gaming zone, and an AI layer beside it all.',
-    points: [
-      'Digital membership with QR check-in and BLE gate & locker access',
-      'Build Coins wallet shared between the gym floor and the in-house café',
-      'Workout tracking, class booking, leaderboards and a community feed',
-      'Windows kiosk agent that meters gaming-zone sessions by QR',
-    ],
-    surfaces: ['Member app', 'Trainer app', 'Admin app', 'Landing site', 'Windows agent', 'API'],
-    stack: ['React Native', 'Node.js', 'PostgreSQL', 'Socket.io', 'Razorpay', '.NET 8'],
-  },
-  {
-    name: '5th Element Café',
-    category: 'Food & beverage',
-    accent: '#C7A6C9',
-    summary:
-      'Scan the table, order, pay, and watch it arrive. A QR ordering ecosystem that connects guests, chefs and captains in real time.',
-    points: [
-      'QR table sessions on native app or straight in the browser',
-      'Kitchen display with item-level prep tracking and audio alerts',
-      'Captain dashboard with geofenced delivery assignments',
-      'Integrated payments and a rewards engine across visits',
-    ],
-    surfaces: ['Customer app', 'Customer web', 'Staff app', 'API'],
-    stack: ['React Native', 'React', 'Fastify', 'Supabase Realtime', 'Razorpay', 'Firebase'],
-  },
-  {
     name: 'Urban Nawab',
-    category: 'Restaurant operations',
-    accent: '#CF8A84',
-    summary:
-      'Front of house to back office for a restaurant in Oman — one platform for the counter, the kitchen, the ledger and the guest.',
-    points: [
-      'Bilingual English / Arabic QR menu with WhatsApp enquiries',
-      'Counter POS, kitchen display, billing and settlement',
-      'Recipes, inventory, purchases and expiry tracking',
-      'Ledger, attendance, checklists and owner reports',
-    ],
-    surfaces: ['Customer web', 'Admin web', 'Staff app', 'API'],
-    stack: ['React 19', 'React Native', 'Fastify 5', 'Drizzle ORM', 'PostgreSQL'],
+    sector: 'Restaurant',
+    place: 'Muscat, Oman',
+    line: 'A bilingual menu and a back office that closes the day’s books.',
+    built: ['Arabic and English QR menu', 'Counter POS, kitchen and billing', 'Inventory, recipes and owner reports'],
+    surfaces: ['Customer web', 'Admin web', 'Staff app'],
+    brand: '#0f3b2b',
+    web: 'urban-nawab-web',
+    phones: ['urban-nawab-phone'],
+  },
+  {
+    name: 'Maison de Build',
+    sector: 'Premium gym',
+    place: 'India',
+    line: 'One membership that opens the gate, the locker and the café tab.',
+    built: ['QR check-in with BLE gates', 'Build Coins wallet across gym and café', 'Trainer app, classes and leaderboards'],
+    surfaces: ['Member app', 'Trainer app', 'Admin', 'Gaming-zone agent'],
+    brand: '#2a1530',
+    web: 'maison-de-build-web',
+    phones: ['maison-de-build-phone'],
   },
   {
     name: 'Tach',
-    category: 'Quick commerce',
-    accent: '#93A6CC',
-    summary:
-      'Groceries and daily essentials in minutes, with a food tab alongside — customers, stores and riders coordinated by a single realtime backend.',
-    points: [
-      'Customer app with grocery, food, wallet and daily / weekly / monthly subscriptions',
-      'Vendor app for orders, products, sales analytics and payouts',
-      'Rider app with directions, OTP handover and cash or UPI collection',
-      'Operations console for stores, couriers, orders and reports',
-    ],
-    surfaces: ['Customer app', 'Vendor app', 'Rider app', 'Admin web', 'API'],
-    stack: ['React Native', 'Expo', 'React', 'Fastify', 'Redis', 'WebSockets'],
+    sector: 'Quick commerce',
+    place: 'Hyderabad, India',
+    line: 'Groceries and food at the door in 21 minutes.',
+    built: ['Customer app with grocery, food and subscriptions', 'Vendor app for stock, orders and payouts', 'Rider app with live tracking'],
+    surfaces: ['Customer app', 'Vendor app', 'Rider app', 'Admin web'],
+    brand: '#d92748',
+    phones: ['tach-phone', 'tach-2-phone'],
   },
   {
-    name: 'Staffkey',
-    category: 'Hiring marketplace',
-    accent: '#9CBFB4',
-    summary:
-      'Hospitality hiring, rebuilt around matching. Candidates upload a resume; employers find the right person by role, ladder and locality.',
-    points: [
-      'Resume parsing and automatic candidate–vacancy matching',
-      'Masked talent pool with credit-based contact unlocks',
-      'Operator console for verification and review queues',
-      'Animated public landing page for both sides of the market',
-    ],
-    surfaces: ['Candidate web', 'Employer web', 'Operator console', 'Landing site'],
-    stack: ['Next.js 16', 'TypeScript', 'PostgreSQL', 'GSAP', 'Docker'],
+    name: 'SK Car Lounge',
+    sector: 'Pre-owned luxury cars',
+    place: 'Hyderabad, India',
+    line: 'A showroom buyers can walk through from their phone.',
+    built: ['Inventory with filters and compare', '360° car viewer and 3D hero', 'EMI calculator and viewing bookings'],
+    surfaces: ['Website'],
+    brand: '#1b1915',
+    web: 'sk-car-lounge-web',
+    phones: ['sk-car-lounge-phone'],
+  },
+  {
+    name: '5th Element Café',
+    sector: 'Café',
+    place: 'India',
+    line: 'Guests scan, order and pay; the kitchen sees it instantly.',
+    built: ['QR table ordering on web and app', 'Kitchen display with item-level prep', 'Captain app and rewards'],
+    surfaces: ['Customer web', 'Customer app', 'Staff app'],
+    brand: '#c4561c',
+    web: 'fifth-element-web',
+    phones: ['fifth-element-phone'],
   },
   {
     name: 'Album Hotels',
-    category: 'Hospitality platform',
-    accent: '#D9BE8E',
-    summary:
-      'One platform for a hotel group: the group site, four brand sites, every property — with direct booking built in.',
-    points: [
-      'Multi-brand, multi-property sites from a single codebase',
-      'Direct booking through the STAAH channel manager',
-      'Corporate and travel-agent portals',
-      'Editorial CMS and brand tokens generated from one source',
-    ],
-    surfaces: ['Group site', 'Brand sites', 'Property sites', 'Portals', 'Admin'],
-    stack: ['Next.js', 'Payload 3', 'PostgreSQL', 'STAAH', 'Vercel'],
+    sector: 'Hotel group',
+    place: 'India',
+    line: 'One platform for the group, four brands and every property.',
+    built: ['Multi-brand sites from one codebase', 'Direct booking through STAAH', 'Corporate and travel-agent portals'],
+    surfaces: ['Group site', 'Brand sites', 'Property sites', 'Portals'],
+    brand: '#3d0a0c',
+    web: 'album-web',
+    phones: ['album-phone'],
   },
   {
     name: 'Truviews',
-    category: 'Consumer reviews',
-    accent: '#D6B25E',
-    summary:
-      'An India-wide review platform for places, products and services — where honest opinions earn points and unlock offers.',
-    points: [
-      'Reviews across places, products and services',
-      'Points and offers that reward contribution',
-      'Opinions — quick takes alongside full reviews',
-      'Web and mobile from one contract-first API',
-    ],
-    surfaces: ['Web app', 'Mobile app', 'API', 'Workers'],
-    stack: ['TypeScript', 'PostgreSQL', 'Capacitor', 'OpenAPI', 'Docker'],
+    sector: 'Consumer reviews',
+    place: 'India',
+    line: 'Honest reviews that earn points and unlock offers.',
+    built: ['Reviews for places, products and services', 'Points, offers and quick opinions', 'Web and mobile on one API'],
+    surfaces: ['Web app', 'Mobile app'],
+    brand: '#2b2414',
+    web: 'truviews-web',
+    phones: ['truviews-phone'],
+  },
+  {
+    name: 'Staffkey',
+    sector: 'Hospitality hiring',
+    place: 'India',
+    line: 'Hiring that matches people by role, level and neighbourhood.',
+    built: ['Resume parsing and automatic matching', 'Masked talent pool with paid unlocks', 'Operator console for verification'],
+    surfaces: ['Candidate web', 'Employer web', 'Operator console'],
+    brand: '#1d3fae',
+    web: 'staffkey-web',
+    phones: ['staffkey-phone'],
   },
   {
     name: 'AEM Energy',
-    category: 'Energy & sustainability',
-    accent: '#A3BF8F',
-    summary:
-      'A conversion-focused website for an accredited energy-upgrade provider in Victoria, Australia — built around two interactive tools.',
-    points: [
-      'Branching eligibility quiz as the centrepiece',
-      'Interactive rebate stacking calculator',
-      'Six upgrade pages from one reusable template',
-      'Modular, content-separated sections for fast iteration',
-    ],
-    surfaces: ['Marketing site', 'Eligibility quiz', 'Calculator'],
-    stack: ['Next.js 15', 'React 19', 'Tailwind CSS v4', 'TypeScript'],
+    sector: 'Home energy upgrades',
+    place: 'Victoria, Australia',
+    line: 'A website built around one question: am I eligible?',
+    built: ['Branching eligibility quiz', 'Rebate stacking calculator', 'Six upgrade pages, one template'],
+    surfaces: ['Website', 'Quiz', 'Calculator'],
+    brand: '#24622f',
+    web: 'aem-web',
+    phones: ['aem-phone'],
   },
+];
+
+export const services = [
+  { title: 'Mobile apps', text: 'Customer, staff and partner apps for iOS and Android.' },
+  { title: 'Websites and web platforms', text: 'Marketing sites, booking engines and admin consoles.' },
+  { title: 'Backends and realtime', text: 'One API behind every screen: orders, payments, live status.' },
+  { title: 'AI features', text: 'Resume parsing, matching and assistants inside your product.' },
+  { title: 'Payments and integrations', text: 'Razorpay, channel managers, WhatsApp and access control.' },
+  { title: 'Hardware on the floor', text: 'Kitchen displays, BLE gates and lockers, kiosk software.' },
 ];
 
 export const process = [
-  {
-    title: 'Discover',
-    text: 'We sit with the people who run the floor — the chef, the trainer, the front desk — and write down how the business really works.',
-  },
-  {
-    title: 'Define',
-    text: 'One contract for every surface. Scope, data model and API are agreed and frozen before the first screen is built.',
-  },
-  {
-    title: 'Build',
-    text: 'Apps, web and backend move in parallel against that contract, with tests, previews on every change and weekly demos.',
-  },
-  {
-    title: 'Launch & run',
-    text: 'We ship, hand over cleanly, and stay on for what comes next: new surfaces, new markets, new intelligence.',
-  },
+  { title: 'Discover', text: 'We spend time with the people who run the business and write down how it really works.' },
+  { title: 'Define', text: 'Scope, data model and API are agreed before the first screen is designed.' },
+  { title: 'Build', text: 'Apps, web and backend are built in parallel, with a working demo every week.' },
+  { title: 'Launch and run', text: 'We ship, train your team and stay on for what comes next.' },
 ];
 
-export const capabilities = [
-  'Mobile apps', 'Web platforms', 'Realtime backends', 'AI layers', 'Payments', 'Kitchen displays', 'Booking engines', 'Marketplaces',
-];
-
-export const tech = [
-  ['React Native', 'Next.js', 'React', 'TypeScript', 'Expo', 'Tailwind CSS', 'GSAP', 'Capacitor', 'Payload CMS', 'Vite'],
-  ['Node.js', 'Fastify', 'PostgreSQL', 'Drizzle ORM', 'Supabase', 'Redis', 'Socket.io', 'Firebase', 'Razorpay', 'Docker', '.NET'],
-];
+export const tools = ['React Native', 'Next.js', 'React', 'TypeScript', 'Node.js', 'Fastify', 'PostgreSQL', 'Supabase', 'Redis', 'Three.js', 'Razorpay', 'Docker'];

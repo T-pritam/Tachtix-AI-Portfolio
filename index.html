@@ -3,174 +3,79 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tachtix AI — Product engineering studio</title>
-    <meta name="description" content="Tachtix AI designs, builds and ships complete product ecosystems — mobile apps, web platforms, realtime backends and the AI layer on top." />
-    <meta name="theme-color" content="#0a0908" />
+    <title>Tachtix AI — Software for real businesses</title>
+    <meta name="description" content="Tachtix AI designs, builds and runs the apps, websites and backends behind restaurants, gyms, hotels, shops and showrooms." />
+    <meta name="theme-color" content="#0d0e10" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body class="is-loading">
-    <!-- Preloader -->
-    <div class="loader" aria-hidden="true">
-      <div class="loader__inner">
-        <span class="loader__mark">tachtix<i>.ai</i></span>
-        <span class="loader__count"><b id="loaderCount">0</b>%</span>
-      </div>
-      <div class="loader__bar"><span id="loaderBar"></span></div>
-    </div>
+  <body>
+    <a class="skip" href="#work">Skip to work</a>
 
-    <!-- Ambient background -->
-    <div class="ambient" aria-hidden="true">
-      <span class="orb orb--a"></span>
-      <span class="orb orb--b"></span>
-      <span class="orb orb--c"></span>
-      <span class="ambient__grid"></span>
-      <span class="ambient__noise"></span>
-    </div>
-
-    <!-- Navigation -->
     <header class="nav" id="nav">
-      <a class="nav__logo" href="#top" aria-label="Tachtix AI — home">
-        <span class="logo-mark"></span>tachtix<i>.ai</i>
-      </a>
-      <nav class="nav__links" aria-label="Primary">
-        <a href="#services">Services</a>
+      <a class="wordmark" href="#top" aria-label="Tachtix AI, back to top">tachtix<span>ai</span></a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
         <a href="#work">Work</a>
+        <a href="#services">Services</a>
         <a href="#process">Process</a>
-        <a href="#stack">Stack</a>
+        <a class="nav__cta" href="#contact">Start a project</a>
       </nav>
-      <a class="btn btn--sm btn--primary magnetic" href="#contact"><span>Start a project</span></a>
-      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
     </header>
 
-    <div class="menu" id="menu" aria-hidden="true">
-      <nav aria-label="Mobile">
-        <a href="#services"><small>01</small>Services</a>
-        <a href="#work"><small>02</small>Work</a>
-        <a href="#process"><small>03</small>Process</a>
-        <a href="#stack"><small>04</small>Stack</a>
-        <a href="#contact"><small>05</small>Contact</a>
-      </nav>
-    </div>
-
     <main id="top">
-      <!-- Hero -->
-      <section class="hero" id="hero">
-        <div class="hero__light" aria-hidden="true"><span class="beam"></span><span class="beam beam--2"></span></div>
-
+      <section class="hero">
         <div class="hero__copy">
-          <a class="hero__pill" href="#work">
-            <span class="hero__logos" aria-hidden="true">
-              <img src="/projects/tach-logo.png" alt="" /><img src="/projects/un-logo.png" alt="" /><img src="/projects/aem-logo.png" alt="" /><img src="/projects/build-coin.png" alt="" />
-            </span>
-            <span><b>8 ecosystems</b> shipped<span class="opt"> across 3 countries</span></span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          </a>
-
-          <h1 class="hero__title" aria-label="We engineer the software behind real businesses.">
-            <span class="hl" aria-hidden="true"><span>We engineer the software</span></span>
-            <span class="hl" aria-hidden="true"><span>behind <span class="rot" id="heroRot"><em class="grad is-on">great cafés.</em><em class="grad">modern gyms.</em><em class="grad">hotel groups.</em><em class="grad">busy kitchens.</em><em class="grad">quick commerce.</em><em class="grad">hiring platforms.</em></span></span></span>
-          </h1>
-
+          <h1>Nine businesses run on software we&nbsp;built.</h1>
           <p class="hero__lede">
-            Tachtix AI is a product engineering studio. We design, build and run complete ecosystems — apps,
-            web platforms, realtime backends and the intelligence on top.
+            Menus in Muscat kitchens, gym gates in Hyderabad, booking for a hotel group.
+            We design, build and run the whole system: apps, websites and the backend behind them.
           </p>
           <div class="hero__cta">
-            <a class="btn btn--primary magnetic" href="#work"><span>See our work</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-            <a class="btn btn--glass magnetic" href="#contact"><span>Talk to us</span></a>
+            <a class="btn btn--gold" href="#work">See the work</a>
+            <a class="btn btn--line" href="#contact">Start a project</a>
           </div>
         </div>
+        <div class="hero__stage" id="stage" aria-hidden="true"></div>
+        <p class="hero__clients">In use at Urban Nawab, Maison de Build, Tach, SK Car Lounge, Album Hotels and four more.</p>
+      </section>
 
-        <div class="showcase" aria-hidden="true">
-          <span class="showcase__horizon"></span>
-          <div class="showcase__tilt" id="heroTilt"><div class="showcase__rail" id="heroRail"></div></div>
+      <section class="work" id="work" aria-labelledby="workTitle">
+        <div class="wrap work__head">
+          <h2 id="workTitle">Selected work</h2>
+          <p>Each one is a full system: the screens customers see, the tools staff use, and one backend under both.</p>
         </div>
+        <div class="wrap" id="cases"></div>
       </section>
 
-      <!-- Capability marquee -->
-      <section class="marquee" aria-label="Capabilities">
-        <div class="marquee__track" id="capMarquee"></div>
-      </section>
-
-      <!-- Stats -->
-      <section class="stats container" aria-label="Studio in numbers">
-        <div class="stats__grid glass" id="stats"></div>
-      </section>
-
-      <!-- Services -->
-      <section class="section container" id="services">
-        <header class="section__head">
-          <p class="eyebrow" data-reveal>What we do</p>
-          <h2 data-split>One team for the <em class="grad">whole product.</em></h2>
-          <p class="section__lede" data-reveal>
-            We are a service company: you bring the business, we bring design, engineering and delivery — across
-            every surface your customers and staff touch.
-          </p>
-        </header>
-        <div class="services" id="servicesGrid"></div>
-      </section>
-
-      <!-- Work -->
-      <section class="work" id="work">
-        <div class="work__pin">
-          <div class="work__track" id="workTrack">
-            <header class="work__intro">
-              <p class="eyebrow">Selected work</p>
-              <h2 data-split>Eight ecosystems, <em class="grad">shipped end&nbsp;to&nbsp;end.</em></h2>
-              <p class="section__lede">Each of these is more than one app — it is every surface a business needs, built against one backend.</p>
-              <span class="work__hint"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>Keep scrolling</span>
-            </header>
-            <!-- project cards injected here -->
+      <section class="paper" id="services" aria-labelledby="servicesTitle">
+        <div class="wrap">
+          <div class="split">
+            <h2 id="servicesTitle">What we take on</h2>
+            <ul class="services" id="services-list"></ul>
           </div>
-          <div class="work__progress" aria-hidden="true"><span id="workBar"></span><b id="workCount">01 / 08</b></div>
-        </div>
-      </section>
-
-      <!-- Process -->
-      <section class="section container" id="process">
-        <header class="section__head">
-          <p class="eyebrow" data-reveal>How we work</p>
-          <h2 data-split>From the shop floor <em class="grad">to shipped.</em></h2>
-        </header>
-        <div class="process">
-          <div class="process__line" aria-hidden="true"><span id="processLine"></span></div>
-          <ol class="process__list" id="processList"></ol>
-        </div>
-      </section>
-
-      <!-- Stack -->
-      <section class="section stack" id="stack">
-        <header class="section__head container">
-          <p class="eyebrow" data-reveal>Technology</p>
-          <h2 data-split>A modern stack, <em class="grad">chosen on purpose.</em></h2>
-        </header>
-        <div class="stack__rows" id="stackRows"></div>
-      </section>
-
-      <!-- Contact -->
-      <section class="section container" id="contact">
-        <div class="cta glass">
-          <span class="cta__glow" aria-hidden="true"></span>
-          <p class="eyebrow">Let’s build</p>
-          <h2 data-split>Have a business that needs <em class="grad">its own software?</em></h2>
-          <p class="section__lede">Tell us how it runs today. We will come back with a plan, a timeline and a team.</p>
-          <div class="cta__actions">
-            <a class="btn btn--primary btn--lg magnetic" id="mailBtn" href="#"><span id="mailText"></span><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+          <div class="split" id="process">
+            <h2>How a project runs</h2>
+            <ol class="steps" id="steps"></ol>
           </div>
+          <p class="tools" id="tools"></p>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contactTitle">
+        <div class="wrap">
+          <h2 id="contactTitle">Tell us how your business runs today.</h2>
+          <p>We’ll come back with a plan, a timeline and the team who will build it.</p>
+          <a class="btn btn--gold btn--lg" id="mail" href="#"></a>
         </div>
       </section>
     </main>
 
     <footer class="footer">
-      <div class="container footer__top">
-        <a class="nav__logo" href="#top"><span class="logo-mark"></span>tachtix<i>.ai</i></a>
-        <nav aria-label="Footer">
-          <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a>
-        </nav>
-        <p id="footLoc"></p>
+      <div class="wrap footer__row">
+        <a class="wordmark" href="#top">tachtix<span>ai</span></a>
+        <p id="loc"></p>
+        <p>© <span id="year"></span> Tachtix AI</p>
       </div>
-      <div class="footer__word" aria-hidden="true">tachtix</div>
-      <p class="footer__legal container">© <span id="year"></span> Tachtix AI. All rights reserved.</p>
     </footer>
 
     <script type="module" src="/src/main.js"></script>
