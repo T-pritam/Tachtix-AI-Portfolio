@@ -8,7 +8,6 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const img = (name) => `/work/${name}.webp`;
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = window.matchMedia('(pointer: fine)').matches;
 
 /* ───────── Case studies ───────── */
 const caseHTML = (p) => `
@@ -134,7 +133,6 @@ if (!reduced && 'IntersectionObserver' in window) {
 /* ───────── WebGL scenes: loaded after first paint so text shows immediately ───────── */
 const stage = $('#stage');
 const tip = $('#heroTip');
-if (!finePointer) $('#heroHint').textContent = 'Swipe the screens to spin them. Tap one to open the project.';
 
 const startHero = () =>
   import('./hero3d.js')

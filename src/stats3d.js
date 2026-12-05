@@ -109,7 +109,7 @@ export async function mountStats(row, canvas, { reduced = false } = {}) {
     if (points) { scene.remove(points); points.geometry.dispose(); }
     points = new Points(geo, material);
     scene.add(points);
-    uniforms.uSize.value = Math.max(1.6, step * 0.95) * dpr;
+    uniforms.uSize.value = Math.max(1.5, step * 0.9) * dpr;
     row.classList.add('has-particles');
     renderer.render(scene, camera);
   };
