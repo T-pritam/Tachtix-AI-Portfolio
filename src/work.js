@@ -35,8 +35,8 @@ export function render(root, { reduced = false } = {}) {
         <article class="wcard wcard--next" data-reveal style="--d:${(projects.length % 2) * 90}ms">
           <div class="next-box wcard__media" aria-hidden="true"><span>${next}</span></div>
           <div class="wcard__body">
-            <div class="wcard__title"><h3>Your product could be number ${next}</h3></div>
-            <p class="wcard__line">Tell us what your customers and staff struggle with today. We’ll show you what we would build.</p>
+            <div class="wcard__title"><h3>Your business could be number ${next}</h3></div>
+            <p class="wcard__line">Tell us what slows your team down and we’ll sketch out what we would build.</p>
             <a class="btn btn--secondary" href="#contact">Start a project</a>
           </div>
         </article>

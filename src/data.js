@@ -1,6 +1,6 @@
 // All site content lives here. Edit this file to change copy, projects or contact details.
 //
-// Project template — keep every entry to the same shape and length:
+// Project template: keep every entry to the same shape and length:
 //   name     the client or product name
 //   sector   what kind of business, in two or three words
 //   place    city or country
@@ -14,7 +14,7 @@ export const site = {
   name: 'Tachtix',
   // TODO: replace with the real contact address before going live.
   email: 'hello@example.com',
-  location: 'India — working with clients in India, Oman and Australia',
+  location: 'Based in India, with clients in India, Oman and Australia',
 };
 
 export const projects = [
@@ -33,7 +33,7 @@ export const projects = [
     name: 'Maison de Build',
     sector: 'Premium gym',
     place: 'India',
-    line: 'One membership that opens the gate, the locker and the café tab.',
+    line: 'Members use one app for the gate, their locker and the café.',
     built: ['QR check-in with BLE gates', 'Build Coins wallet across gym and café', 'Trainer app, classes and leaderboards'],
     surfaces: ['Member app', 'Trainer app', 'Admin', 'Gaming-zone agent'],
     brand: '#2a1530',
@@ -65,7 +65,7 @@ export const projects = [
     name: 'Build Cafe',
     sector: 'Café',
     place: 'India',
-    line: 'Guests scan, order and pay; the kitchen sees it instantly.',
+    line: 'Guests order from the table and the kitchen gets it straight away.',
     built: ['QR table ordering on web and app', 'Kitchen display with item-level prep', 'Captain app and rewards'],
     surfaces: ['Customer web', 'Customer app', 'Staff app'],
     brand: '#c4561c',
@@ -76,7 +76,7 @@ export const projects = [
     name: 'Album Hotels',
     sector: 'Hotel group',
     place: 'India',
-    line: 'One platform for the group, four brands and every property.',
+    line: 'The group site, four hotel brands and each property run on one system.',
     built: ['Multi-brand sites from one codebase', 'Direct booking through STAAH', 'Corporate and travel-agent portals'],
     surfaces: ['Group site', 'Brand sites', 'Property sites', 'Portals'],
     brand: '#3d0a0c',
@@ -87,7 +87,7 @@ export const projects = [
     name: 'Truviews',
     sector: 'Consumer reviews',
     place: 'India',
-    line: 'Honest reviews that earn points and unlock offers.',
+    line: 'People review local places and products and get points for it.',
     built: ['Reviews for places, products and services', 'Points, offers and quick opinions', 'Web and mobile on one API'],
     surfaces: ['Web app', 'Mobile app'],
     brand: '#2b2414',
@@ -98,7 +98,7 @@ export const projects = [
     name: 'Staffkey',
     sector: 'Hospitality hiring',
     place: 'India',
-    line: 'Hiring that matches people by role, level and neighbourhood.',
+    line: 'Hotels and restaurants find staff by role, experience and area.',
     built: ['Resume parsing and automatic matching', 'Masked talent pool with paid unlocks', 'Operator console for verification'],
     surfaces: ['Candidate web', 'Employer web', 'Operator console'],
     brand: '#1d3fae',
@@ -109,7 +109,7 @@ export const projects = [
     name: 'AEM Energy',
     sector: 'Home energy upgrades',
     place: 'Victoria, Australia',
-    line: 'A website built around one question: am I eligible?',
+    line: 'Homeowners find out which energy rebates they can claim.',
     built: ['Branching eligibility quiz', 'Rebate stacking calculator', 'Six upgrade pages, one template'],
     surfaces: ['Website', 'Quiz', 'Calculator'],
     brand: '#24622f',
@@ -122,10 +122,10 @@ export const projects = [
 export const services = [
   { title: 'Mobile apps', text: 'Customer, staff and partner apps for iOS and Android.', shot: 'tach-phone', from: 'Tach', phone: true },
   { title: 'Websites and web platforms', text: 'Marketing sites, booking engines and admin consoles.', shot: 'album-web', from: 'Album Hotels' },
-  { title: 'Backends and realtime', text: 'One API behind every screen: orders, payments, live status.', shot: 'urban-nawab-web', from: 'Urban Nawab' },
-  { title: 'AI features', text: 'Resume parsing, matching and assistants inside your product.', shot: 'staffkey-web', from: 'Staffkey' },
-  { title: 'Payments and wallets', text: 'Razorpay checkout, loyalty coins and wallets, WhatsApp updates.', shot: 'maison-de-build-phone', from: 'Maison de Build', phone: true },
-  { title: 'Hardware on the floor', text: 'Kitchen displays, BLE gates and lockers, kiosk software.', shot: 'kitchen-display-web', from: 'Build Cafe' },
+  { title: 'Backends and realtime', text: 'The server side that handles orders, payments and live order status.', shot: 'urban-nawab-web', from: 'Urban Nawab' },
+  { title: 'AI features', text: 'Reading resumes, matching candidates and chat assistants.', shot: 'staffkey-web', from: 'Staffkey' },
+  { title: 'Payments and wallets', text: 'Razorpay checkout, in-app wallets and loyalty coins, WhatsApp alerts.', shot: 'maison-de-build-phone', from: 'Maison de Build', phone: true },
+  { title: 'Kiosks and hardware', text: 'Kitchen screens, Bluetooth gates and lockers, self-service kiosks.', shot: 'kitchen-display-web', from: 'Build Cafe' },
 ];
 
 // The numbers band below the hero. Each number is built from tiles (src/stats/build.js).
@@ -136,10 +136,10 @@ export const stats = [
 ];
 
 export const process = [
-  { title: 'Discover', text: 'We spend time with the people who run the business and write down how it really works.' },
-  { title: 'Define', text: 'Scope, data model and API are agreed before the first screen is designed.' },
-  { title: 'Build', text: 'Apps, web and backend are built in parallel, with a working demo every week.' },
-  { title: 'Launch and run', text: 'We ship, train your team and stay on for what comes next.' },
+  { title: 'Discover', text: 'We sit with the owner and staff and note down how things work today.' },
+  { title: 'Define', text: 'We agree on what gets built and how the data fits together before any design starts.' },
+  { title: 'Build', text: 'Apps, website and server are built side by side. You see a working demo every week.' },
+  { title: 'Launch and run', text: 'We go live, show your staff how to use it and stay on for fixes and new features.' },
 ];
 
 export const tools = ['React Native', 'Next.js', 'React', 'TypeScript', 'Node.js', 'Fastify', 'PostgreSQL', 'Supabase', 'Redis', 'Three.js', 'Razorpay', 'Docker'];
