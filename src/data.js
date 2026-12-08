@@ -128,13 +128,11 @@ export const services = [
   { title: 'Hardware on the floor', text: 'Kitchen displays, BLE gates and lockers, kiosk software.', shot: 'kitchen-display-web', from: 'Build Cafe' },
 ];
 
-// The studio in numbers. Each stat is drawn in tiles; `style` picks the treatment
-// (build: tiles fly in and lock into the number · field: the number is cut out of a tile field
-// · sequence: a pinned, scroll-driven build). `items` are shown as markers by the sequence style.
+// The numbers band below the hero. Each number is built from tiles (src/stats/build.js).
 export const stats = [
-  { value: 9, label: 'products in daily use', style: 'build' },
-  { value: 26, label: 'codebases written and maintained', style: 'field' },
-  { value: 3, label: 'countries', items: ['India', 'Oman', 'Australia'], style: 'sequence' },
+  { value: 9, label: 'products in daily use' },
+  { value: 26, label: 'codebases written and maintained' },
+  { value: 3, label: 'countries: India, Oman and Australia' },
 ];
 
 export const process = [

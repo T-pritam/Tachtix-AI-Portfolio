@@ -1,9 +1,9 @@
-// Shared pieces for the stat scenes: brand colours, a WebGL stage whose z = 0 plane maps
+// Shared pieces for the tile scenes: brand colours, a WebGL stage whose z = 0 plane maps
 // 1:1 to CSS pixels, instanced rounded tiles, and text sampled onto a tile grid.
 // Tiles follow the mark: tile 4 units, gap 1 unit (tile = 80% of the pitch), corner 12.5%.
 import {
   WebGLRenderer, Scene, PerspectiveCamera, AmbientLight, DirectionalLight, InstancedMesh,
-  MeshLambertMaterial, MeshBasicMaterial, Object3D, Color, DynamicDrawUsage, Shape, ShapeGeometry,
+  MeshLambertMaterial, Object3D, Color, DynamicDrawUsage,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
@@ -19,10 +19,6 @@ export const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 export const easeOut = (t) => 1 - Math.pow(1 - t, 4);
 // The brand's "turn" curve, cubic-bezier(0.65, 0, 0.35, 1), approximated.
 export const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-export const smooth = (a, b, v) => {
-  const t = clamp01((v - a) / (b - a));
-  return t * t * (3 - 2 * t);
-};
 
 export async function fontReady() {
   try {
@@ -99,35 +95,16 @@ export function createStage(canvas) {
   return stage;
 }
 
-/**
- * `count` rounded tiles of size 1 (scale them to the tile size). Colours are per instance.
- * `flat` tiles are a single rounded square, for scenes that only turn tiles in the plane:
- * far fewer vertices, so a full-width field stays light on phones.
- */
-export function createTiles(count, { depth = 0.22, flat = false } = {}) {
-  const geo = flat ? roundedSquare(0.125) : new RoundedBoxGeometry(1, 1, depth, 2, 0.125);
-  const mat = flat ? new MeshBasicMaterial({ color: 0xffffff }) : new MeshLambertMaterial({ color: 0xffffff });
+/** `count` rounded tiles of size 1 (scale them to the tile size). Colours are per instance. */
+export function createTiles(count, depth = 0.22) {
+  const geo = new RoundedBoxGeometry(1, 1, depth, 2, 0.125);
+  const mat = new MeshLambertMaterial({ color: 0xffffff });
   const mesh = new InstancedMesh(geo, mat, Math.max(1, count));
   mesh.instanceMatrix.setUsage(DynamicDrawUsage);
   mesh.count = count;
   mesh.frustumCulled = false;
   for (let i = 0; i < count; i++) mesh.setColorAt(i, C.ink);
   return mesh;
-}
-
-function roundedSquare(r) {
-  const h = 0.5;
-  const s = new Shape();
-  s.moveTo(-h + r, -h);
-  s.lineTo(h - r, -h);
-  s.quadraticCurveTo(h, -h, h, -h + r);
-  s.lineTo(h, h - r);
-  s.quadraticCurveTo(h, h, h - r, h);
-  s.lineTo(-h + r, h);
-  s.quadraticCurveTo(-h, h, -h, h - r);
-  s.lineTo(-h, -h + r);
-  s.quadraticCurveTo(-h, -h, -h + r, -h);
-  return new ShapeGeometry(s, 3);
 }
 
 const dummy = new Object3D();

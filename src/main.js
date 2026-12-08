@@ -1,39 +1,36 @@
 import './style.css';
-import { site, projects, services, process, tools, stats } from './data.js';
+import { site, services, process, tools, stats } from './data.js';
+import { render as renderWork, LAYOUTS, slug } from './work.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const img = (name) => `/work/${name}.webp`;
-const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ───────── Case studies ───────── */
-const caseHTML = (p) => `
-  <article class="case${p.web ? '' : ' case--phones'}" id="${slug(p.name)}" style="--brand:${p.brand}">
-    <div class="case__text">
-      <h3>${p.name}</h3>
-      <p class="case__where">${p.sector}, ${p.place}</p>
-      <p class="case__line">${p.line}</p>
-      <ul class="case__built">${p.built.map((b) => `<li>${b}</li>`).join('')}</ul>
-      <ul class="case__surfaces" aria-label="Delivered">${p.surfaces.map((s) => `<li>${s}</li>`).join('')}</ul>
-    </div>
-    <figure class="case__media">
-      ${p.web ? `<img class="shot shot--web" src="${img(p.web)}" alt="${p.name} on the web" width="1280" height="800" loading="lazy" decoding="async" />` : ''}
-      ${p.phones.map((ph, i) => `<img class="shot shot--phone shot--p${i}" src="${img(ph)}" alt="${p.name} mobile app" width="600" height="1298" loading="lazy" decoding="async" />`).join('')}
-    </figure>
-  </article>`;
+/* ───────── Work: one of several layouts. ?layout=grid|stack|index|rail picks one and shows
+   a switcher so the layouts can be compared; without it the default layout is used. ───────── */
+const params = new URLSearchParams(location.search);
+const DEFAULT_LAYOUT = 'rows';
+let layout = LAYOUTS[params.get('layout')] ? params.get('layout') : DEFAULT_LAYOUT;
+if (!reduced) document.documentElement.classList.add('js-reveal');
+let work = renderWork($('#cases'), layout, { reduced });
 
-const next = String(projects.length + 1);
-$('#cases').innerHTML =
-  projects.map(caseHTML).join('') +
-  `<article class="case case--next">
-    <div class="case__text">
-      <h3>Your product could be number ${next}</h3>
-      <p class="case__line">Tell us what your customers and staff struggle with today. We’ll show you what we would build.</p>
-      <a class="btn btn--secondary" href="#contact">Start a project</a>
-    </div>
-    <div class="case__media case__media--next" aria-hidden="true"><span>${next}</span></div>
-  </article>`;
+if (params.has('layout')) {
+  document.body.insertAdjacentHTML('beforeend', `
+    <nav class="lswitch" aria-label="Projects layout">
+      <span class="lswitch__label">Projects layout</span>
+      ${Object.entries(LAYOUTS).map(([k, v]) => `<button type="button" data-layout="${k}" aria-pressed="${k === layout}">${v}</button>`).join('')}
+    </nav>`);
+  $$('.lswitch button').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.layout === layout) return;
+    layout = b.dataset.layout;
+    work.destroy();
+    work = renderWork($('#cases'), layout, { reduced });
+    $$('.lswitch button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    history.replaceState(null, '', `?layout=${layout}${location.hash}`);
+    $('#work').scrollIntoView({ block: 'start' });
+  }));
+}
 
 /* ───────── Services: hovering or focusing a row swaps the preview ───────── */
 $('#servicesList').innerHTML = services
@@ -80,35 +77,12 @@ $('#mail').textContent = site.email;
 $('#loc').textContent = site.location;
 $('#year').textContent = new Date().getFullYear();
 
-/* ───────── Stats: real text first; a tile scene is drawn over it when WebGL is ready.
-   Each stat uses a different style for now (A, B, C) so one can be chosen for all three. ───────── */
-const STYLE_NAME = { build: 'Style A · tiles build the number', field: 'Style B · living tile field', sequence: 'Style C · scroll sequence' };
-const statText = (s) => `<p class="label stat__style">${STYLE_NAME[s.style]}</p><p class="stat__label">${s.label}</p>`;
-const statHTML = {
-  build: (s) => `
-    <div class="stat statA wrap" data-i="${s.i}">
-      <div class="statA__stage"><canvas aria-hidden="true"></canvas><span class="stat__num">${s.value}</span></div>
-      <div class="statA__text">${statText(s)}</div>
-    </div>`,
-  field: (s) => `
-    <div class="stat statB" data-i="${s.i}">
-      <canvas aria-hidden="true"></canvas>
-      <div class="wrap statB__wrap">
-        <div class="statB__anchor"><span class="stat__num">${s.value}</span></div>
-        <div class="statB__text">${statText(s)}</div>
-      </div>
-    </div>`,
-  sequence: (s) => `
-    <div class="stat statC" data-i="${s.i}">
-      <div class="statC__pin">
-        <canvas aria-hidden="true"></canvas>
-        <span class="stat__num">${s.value}</span>
-        <div class="statC__text">${statText(s)}</div>
-        <ul class="statC__items">${(s.items || []).map((it) => `<li><span>${it}</span></li>`).join('')}</ul>
-      </div>
-    </div>`,
-};
-$('#stats').innerHTML = stats.map((s, i) => statHTML[s.style]({ ...s, i })).join('');
+/* ───────── Stats: real text first; tiles are drawn over it when WebGL is ready ───────── */
+$('#stats').innerHTML = `
+  <div class="wrap stats__row">
+    <canvas class="stats__canvas" aria-hidden="true"></canvas>
+    ${stats.map((s) => `<div class="stat"><span class="stat__num" data-value="${s.value}">${s.value}</span><p class="stat__label">${s.label}</p></div>`).join('')}
+  </div>`;
 
 /* ───────── Navigation ───────── */
 const nav = $('#nav');
@@ -142,16 +116,6 @@ window.addEventListener(
 );
 onProcessScroll();
 
-/* ───────── Case studies rise into place once, when first seen ───────── */
-if (!reduced && 'IntersectionObserver' in window) {
-  document.documentElement.classList.add('js-reveal');
-  const io = new IntersectionObserver(
-    (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('is-in'), io.unobserve(e.target))),
-    { rootMargin: '0px 0px -12% 0px' },
-  );
-  $$('.case').forEach((el) => io.observe(el));
-}
-
 /* ───────── WebGL scenes: loaded after first paint so text shows immediately ───────── */
 const stage = $('#stage');
 const tip = $('#heroTip');
@@ -169,24 +133,20 @@ const startHero = () =>
         },
         onSelect(name) {
           tip.classList.remove('is-on');
-          $(`#${slug(name)}`)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+          work.focus(slug(name));
         },
       }),
     )
     .catch(() => stage.classList.add('is-fallback'));
 
-const SCENES = { build: () => import('./stats/build.js'), field: () => import('./stats/field.js'), sequence: () => import('./stats/sequence.js') };
-const startStat = (el) => {
-  const s = stats[+el.dataset.i];
-  SCENES[s.style]()
-    .then((m) => m.mount(el, { ...s, reduced }))
-    .catch(() => el.classList.remove('is-live'));
-};
+const startStats = () =>
+  import('./stats/build.js')
+    .then((m) => m.mount($('.stats__row'), { reduced }))
+    .catch(() => $('.stats__row').classList.remove('is-live'));
 
 const idle = (fn, t) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: t }) : setTimeout(fn, 300));
 idle(startHero, 1200);
-// Each stat scene loads when it is about to scroll into view.
-const statIO = new IntersectionObserver((entries) => entries.forEach((e) => {
-  if (e.isIntersecting) { statIO.unobserve(e.target); startStat(e.target); }
-}), { rootMargin: '400px 0px' });
-$$('.stat').forEach((el) => statIO.observe(el));
+// The stats scene loads when the row is about to scroll into view.
+new IntersectionObserver((entries, o) => {
+  if (entries[0].isIntersecting) { o.disconnect(); startStats(); }
+}, { rootMargin: '400px 0px' }).observe($('.stats__row'));
