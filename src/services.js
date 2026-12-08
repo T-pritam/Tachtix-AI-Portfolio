@@ -52,11 +52,18 @@ export function mountServices(section, { reduced = false } = {}) {
   };
 
   let pinned = false;
-  const layout = () => {
-    // Pin only when the whole section fits on screen with its tallest service open.
+  const grid = pin.firstElementChild;
+  // `resized` is true for window resizes. Content size changes (late CSS, fonts, a service
+  // opening) may only turn pinning on, so the section never unpins in the middle of a scroll.
+  const layout = (resized = true) => {
+    if (pinned && !resized) return;
+    // Pin only when the section fits on screen in its pinned layout (measured with the
+    // pinned padding, which is tighter than the normal section padding), with room to spare
+    // for a description that runs to two lines.
     section.classList.add('is-pinned');
-    const fits = pin.firstElementChild.offsetHeight + 96 <= window.innerHeight;
-    pinned = !reduced && fits;
+    const cs = getComputedStyle(pin);
+    const room = window.innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    pinned = !reduced && grid.offsetHeight + 24 <= room;
     section.classList.toggle('is-pinned', pinned);
     if (!pinned) items.forEach((b) => b.style.setProperty('--fill', 1));
     update();
@@ -91,8 +98,18 @@ export function mountServices(section, { reduced = false } = {}) {
     ticking = true;
     requestAnimationFrame(() => { update(); ticking = false; });
   }, { passive: true });
+  // Measure again whenever the content changes size: the stylesheet, fonts and screenshots
+  // can arrive after this runs, and the window can be resized.
   let t = 0;
-  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(layout, 120); });
+  let resized = false;
+  const later = (fromWindow) => {
+    resized ||= fromWindow;
+    clearTimeout(t);
+    t = setTimeout(() => { layout(resized); resized = false; }, 120);
+  };
+  window.addEventListener('resize', () => later(true));
+  new ResizeObserver(() => later(false)).observe(grid);
+  document.fonts?.ready.then(() => later(false));
 
   set(0);
   layout();
