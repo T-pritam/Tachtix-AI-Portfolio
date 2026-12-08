@@ -1,5 +1,3 @@
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource-variable/geist';
 import './style.css';
 import { site, projects, services, process, tools, stats } from './data.js';
 
@@ -30,9 +28,9 @@ $('#cases').innerHTML =
   projects.map(caseHTML).join('') +
   `<article class="case case--next">
     <div class="case__text">
-      <h3>Your product could be number ${next}.</h3>
+      <h3>Your product could be number ${next}</h3>
       <p class="case__line">Tell us what your customers and staff struggle with today. We’ll show you what we would build.</p>
-      <a class="btn btn--gold" href="#contact">Start a project</a>
+      <a class="btn btn--secondary" href="#contact">Start a project</a>
     </div>
     <div class="case__media case__media--next" aria-hidden="true"><span>${next}</span></div>
   </article>`;
@@ -82,11 +80,35 @@ $('#mail').textContent = site.email;
 $('#loc').textContent = site.location;
 $('#year').textContent = new Date().getFullYear();
 
-/* ───────── Stats: real text first, particles drawn over it when WebGL is ready ───────── */
-$('#statsRow').insertAdjacentHTML(
-  'beforeend',
-  stats.map((s) => `<div class="stat"><div class="stat__num" data-value="${s.value}"><span>${s.value}</span></div><p>${s.label}</p></div>`).join(''),
-);
+/* ───────── Stats: real text first; a tile scene is drawn over it when WebGL is ready.
+   Each stat uses a different style for now (A, B, C) so one can be chosen for all three. ───────── */
+const STYLE_NAME = { build: 'Style A · tiles build the number', field: 'Style B · living tile field', sequence: 'Style C · scroll sequence' };
+const statText = (s) => `<p class="label stat__style">${STYLE_NAME[s.style]}</p><p class="stat__label">${s.label}</p>`;
+const statHTML = {
+  build: (s) => `
+    <div class="stat statA wrap" data-i="${s.i}">
+      <div class="statA__stage"><canvas aria-hidden="true"></canvas><span class="stat__num">${s.value}</span></div>
+      <div class="statA__text">${statText(s)}</div>
+    </div>`,
+  field: (s) => `
+    <div class="stat statB" data-i="${s.i}">
+      <canvas aria-hidden="true"></canvas>
+      <div class="wrap statB__wrap">
+        <div class="statB__anchor"><span class="stat__num">${s.value}</span></div>
+        <div class="statB__text">${statText(s)}</div>
+      </div>
+    </div>`,
+  sequence: (s) => `
+    <div class="stat statC" data-i="${s.i}">
+      <div class="statC__pin">
+        <canvas aria-hidden="true"></canvas>
+        <span class="stat__num">${s.value}</span>
+        <div class="statC__text">${statText(s)}</div>
+        <ul class="statC__items">${(s.items || []).map((it) => `<li><span>${it}</span></li>`).join('')}</ul>
+      </div>
+    </div>`,
+};
+$('#stats').innerHTML = stats.map((s, i) => statHTML[s.style]({ ...s, i })).join('');
 
 /* ───────── Navigation ───────── */
 const nav = $('#nav');
@@ -153,14 +175,18 @@ const startHero = () =>
     )
     .catch(() => stage.classList.add('is-fallback'));
 
-const startStats = () =>
-  import('./stats3d.js')
-    .then((m) => m.mountStats($('#statsRow'), $('#statsCanvas'), { reduced }))
-    .catch(() => {});
+const SCENES = { build: () => import('./stats/build.js'), field: () => import('./stats/field.js'), sequence: () => import('./stats/sequence.js') };
+const startStat = (el) => {
+  const s = stats[+el.dataset.i];
+  SCENES[s.style]()
+    .then((m) => m.mount(el, { ...s, reduced }))
+    .catch(() => el.classList.remove('is-live'));
+};
 
 const idle = (fn, t) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: t }) : setTimeout(fn, 300));
 idle(startHero, 1200);
-// The stats scene loads when the section is about to scroll into view.
-new IntersectionObserver((entries, o) => {
-  if (entries[0].isIntersecting) { o.disconnect(); startStats(); }
-}, { rootMargin: '400px 0px' }).observe($('#statsRow'));
+// Each stat scene loads when it is about to scroll into view.
+const statIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (e.isIntersecting) { statIO.unobserve(e.target); startStat(e.target); }
+}), { rootMargin: '400px 0px' });
+$$('.stat').forEach((el) => statIO.observe(el));

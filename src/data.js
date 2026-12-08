@@ -7,11 +7,11 @@
 //   line     one sentence, under 12 words: the result, in the client's terms
 //   built    exactly three items, each under 7 words
 //   surfaces the apps and sites we delivered
-//   brand    the client's own brand colour, used as the panel behind the screens
+//   brand    the client's own brand colour (kept for reference; panels are neutral per the brand kit)
 //   web / phones  screenshots in /public/work
 
 export const site = {
-  name: 'Tachtix AI',
+  name: 'Tachtix',
   // TODO: replace with the real contact address before going live.
   email: 'hello@example.com',
   location: 'India — working with clients in India, Oman and Australia',
@@ -128,11 +128,13 @@ export const services = [
   { title: 'Hardware on the floor', text: 'Kitchen displays, BLE gates and lockers, kiosk software.', shot: 'kitchen-display-web', from: 'Build Cafe' },
 ];
 
-// Shown as particle numbers below the hero.
+// The studio in numbers. Each stat is drawn in tiles; `style` picks the treatment
+// (build: tiles fly in and lock into the number · field: the number is cut out of a tile field
+// · sequence: a pinned, scroll-driven build). `items` are shown as markers by the sequence style.
 export const stats = [
-  { value: 9, label: 'products in daily use' },
-  { value: 26, label: 'codebases written and maintained' },
-  { value: 3, label: 'countries: India, Oman and Australia' },
+  { value: 9, label: 'products in daily use', style: 'build' },
+  { value: 26, label: 'codebases written and maintained', style: 'field' },
+  { value: 3, label: 'countries', items: ['India', 'Oman', 'Australia'], style: 'sequence' },
 ];
 
 export const process = [

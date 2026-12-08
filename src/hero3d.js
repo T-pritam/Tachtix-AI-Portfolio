@@ -45,18 +45,19 @@ const frag = /* glsl */ `
     float aa = fwidth(d);
     float alpha = 1.0 - smoothstep(-aa, aa, d);
     if (alpha <= 0.0) discard;
-    vec3 base = vec3(0.012, 0.013, 0.016);
+    // Colours are linear: Bone card backs, Ink rim turning terracotta, fog towards Paper.
+    vec3 base = vec3(0.791, 0.745, 0.672);
     vec3 c;
     if (gl_FrontFacing) {
       c = mix(base, texture2D(map, vUv).rgb, ready);
     } else {
-      c = base + texture2D(map, vec2(1.0 - vUv.x, vUv.y)).rgb * 0.06 * ready;
+      c = mix(base, texture2D(map, vec2(1.0 - vUv.x, vUv.y)).rgb, 0.08 * ready);
     }
-    // rim: thin and pale, turning gold on the hovered screen
+    // rim: a thin Ink hairline, turning terracotta on the hovered screen
     float rim = 1.0 - smoothstep(0.0, 0.012 + lift * 0.01, abs(d));
-    c += mix(vec3(0.5), vec3(0.85, 0.66, 0.33) * 1.6, lift) * rim * (0.35 + lift * 0.65);
+    c = mix(c, mix(vec3(0.007, 0.006, 0.005), vec3(0.462, 0.063, 0.024), lift), rim * (0.3 + lift * 0.7));
     float fog = smoothstep(5.2, 9.5, vDepth);
-    c = mix(c, vec3(0.0035, 0.004, 0.005), fog * 0.9);
+    c = mix(c, vec3(0.955, 0.930, 0.888), fog * 0.85);
     gl_FragColor = vec4(c, alpha);
     #include <colorspace_fragment>
   }`;
