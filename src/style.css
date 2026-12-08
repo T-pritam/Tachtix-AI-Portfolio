@@ -62,7 +62,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 :focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; border-radius: var(--radius-sm); }
 
 h1, h2, h3 { font-weight: 600; letter-spacing: var(--tracking-tight); line-height: 1.1; }
-h2 { font-size: clamp(2rem, 4vw, 2.5rem); }
+h3 { line-height: 1.25; }
+h2 { font-size: clamp(2rem, 4vw, 2.5rem); text-wrap: balance; }
 .label { font-size: 13px; font-weight: 500; line-height: 1.3; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--slate); }
 
 .wrap { width: 100%; max-width: calc(var(--container) + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }
@@ -85,7 +86,7 @@ h2 { font-size: clamp(2rem, 4vw, 2.5rem); }
 .btn--tertiary:hover { color: var(--terra-600); }
 .btn--tertiary span { transition: transform 150ms var(--ease-out); }
 .btn--tertiary:hover span { transform: translateX(4px); }
-.btn--lg { height: 56px; padding: 0 28px; font-size: clamp(16px, 2.2vw, 20px); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.btn--lg { height: 56px; padding: 0 28px; font-size: clamp(17px, 2.2vw, 20px); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 
 /* ───────── Nav ───────── */
 .logo { display: block; flex-shrink: 0; }
@@ -168,7 +169,7 @@ h2 { font-size: clamp(2rem, 4vw, 2.5rem); }
 .next-box span { font-weight: 600; font-size: clamp(6rem, 14vw, 14rem); line-height: 1; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px var(--ink-200); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chips li { padding: 4px 8px; border: 1px solid var(--bone); border-radius: var(--radius-sm); font-size: 12px; font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--slate); }
+.chips li { padding: 4px 8px; border: 1px solid var(--bone); border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--slate); }
 
 /* The brand's one motion: a tile turns 45° and becomes terracotta. */
 .turn-tile { flex-shrink: 0; width: 14px; height: 14px; border-radius: 2px; background: var(--ink); transition: transform 300ms var(--ease-in-out), background-color 300ms var(--ease-in-out); }
@@ -179,7 +180,7 @@ h2 { font-size: clamp(2rem, 4vw, 2.5rem); }
 .wcard__media { aspect-ratio: 16 / 10; }
 .wcard__body { display: grid; gap: 8px; }
 .wcard__title { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.wcard h3 { font-size: 28px; line-height: 1.2; }
+.wcard h3 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.25; }
 .wcard--next h3 { max-width: 18ch; }
 .wcard__line { margin-top: 4px; max-width: 46ch; color: var(--ink-700); }
 .wcard .chips { margin-top: 8px; }
@@ -202,9 +203,9 @@ h2 { font-size: clamp(2rem, 4vw, 2.5rem); }
 }
 .svc::before { content: ''; position: absolute; left: 0; top: 16px; bottom: 16px; width: 2px; background: var(--terra); transform: scaleY(0); transform-origin: top; transition: transform 0.4s var(--ease); }
 .svc__title { font-size: 24px; font-weight: 500; line-height: 1.25; color: var(--slate); transition: color 150ms; }
-.svc__text { font-size: 15px; color: var(--ink-300); transition: color 150ms; }
+.svc__text { font-size: 15px; color: var(--slate); transition: color 150ms; }
 .svc:hover .svc__title, .svc.is-on .svc__title { color: var(--ink); }
-.svc.is-on .svc__text { color: var(--slate); }
+.svc.is-on .svc__text { color: var(--ink-700); }
 .svc.is-on::before { transform: scaleY(1); }
 .services__preview { position: sticky; top: 104px; }
 .services__frame { position: relative; aspect-ratio: 16 / 12; overflow: hidden; border-radius: var(--radius-xl); background: var(--white); border: 1px solid var(--bone); }
@@ -231,7 +232,7 @@ h2 { font-size: clamp(2rem, 4vw, 2.5rem); }
 }
 .step.is-on .step__n { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .step h3 { margin-top: 24px; font-size: 24px; font-weight: 500; letter-spacing: 0; line-height: 1.25; }
-.step p { margin-top: 8px; font-size: 15px; color: var(--slate); max-width: 30ch; }
+.step p { margin-top: 8px; font-size: 17px; color: var(--slate); max-width: 30ch; }
 .tools { margin-top: clamp(48px, 6vw, 80px); padding-top: 24px; border-top: 1px solid var(--bone); font-size: 15px; color: var(--slate); }
 
 /* ───────── Contact & footer ───────── */
@@ -267,7 +268,6 @@ h2 { font-size: clamp(2rem, 4vw, 2.5rem); }
   .steps__line { display: none; }
 }
 @media (max-width: 760px) {
-  body { font-size: 16px; }
   .nav { height: 64px; }
   .logo img { height: 40px; }
   .nav__toggle { display: block; }
