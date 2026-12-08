@@ -1,36 +1,14 @@
 import './style.css';
 import { site, services, process, tools, stats } from './data.js';
-import { render as renderWork, LAYOUTS, slug } from './work.js';
+import { render as renderWork, slug } from './work.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const img = (name) => `/work/${name}.webp`;
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ───────── Work: one of several layouts. ?layout=grid|stack|index|rail picks one and shows
-   a switcher so the layouts can be compared; without it the default layout is used. ───────── */
-const params = new URLSearchParams(location.search);
-const DEFAULT_LAYOUT = 'rows';
-let layout = LAYOUTS[params.get('layout')] ? params.get('layout') : DEFAULT_LAYOUT;
-if (!reduced) document.documentElement.classList.add('js-reveal');
-let work = renderWork($('#cases'), layout, { reduced });
-
-if (params.has('layout')) {
-  document.body.insertAdjacentHTML('beforeend', `
-    <nav class="lswitch" aria-label="Projects layout">
-      <span class="lswitch__label">Projects layout</span>
-      ${Object.entries(LAYOUTS).map(([k, v]) => `<button type="button" data-layout="${k}" aria-pressed="${k === layout}">${v}</button>`).join('')}
-    </nav>`);
-  $$('.lswitch button').forEach((b) => b.addEventListener('click', () => {
-    if (b.dataset.layout === layout) return;
-    layout = b.dataset.layout;
-    work.destroy();
-    work = renderWork($('#cases'), layout, { reduced });
-    $$('.lswitch button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    history.replaceState(null, '', `?layout=${layout}${location.hash}`);
-    $('#work').scrollIntoView({ block: 'start' });
-  }));
-}
+/* ───────── Work: two cards per row ───────── */
+const work = renderWork($('#cases'), { reduced });
 
 /* ───────── Services: hovering or focusing a row swaps the preview ───────── */
 $('#servicesList').innerHTML = services

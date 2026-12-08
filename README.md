@@ -21,8 +21,8 @@ All copy — projects, services, process, tools and contact details — lives in
 
 - `index.html` — page structure
 - `src/style.css` — design tokens and styles
-- `src/main.js` — rendering, navigation and the layout switcher
+- `src/main.js` — rendering and navigation
 - `src/hero3d.js` — the Three.js ring of product screens in the hero
 - `src/stats/` — the numbers band: each number is built from tiles (`build.js`, shared helpers in `tiles.js`)
-- `src/work.js` — the projects section in five layouts (rows, grid, stack, index, rail). Open the site with `?layout=grid` (or any of them) to get a switcher; `DEFAULT_LAYOUT` in `src/main.js` sets what visitors see
+- `src/work.js` — the projects section: two cards per row, with a scroll reveal and a hover lift
 - `public/work/` — project screenshots (WebP, `<project>-web` 1280px wide, `<project>-phone` 600px wide)
