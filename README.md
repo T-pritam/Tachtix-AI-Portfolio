@@ -24,5 +24,6 @@ All copy — projects, services, process, tools and contact details — lives in
 - `src/main.js` — rendering and navigation
 - `src/hero3d.js` — the Three.js ring of product screens in the hero
 - `src/stats/` — the numbers band: each number is built from tiles (`build.js`, shared helpers in `tiles.js`)
+- `src/services.js` — "What we take on": pins while scrolling and highlights one service at a time
 - `src/work.js` — the projects section: two cards per row, with a scroll reveal and a hover lift
 - `public/work/` — project screenshots (WebP, `<project>-web` 1280px wide, `<project>-phone` 600px wide)

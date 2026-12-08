@@ -1,36 +1,17 @@
 import './style.css';
-import { site, services, process, tools, stats } from './data.js';
+import { site, process, tools, stats } from './data.js';
 import { render as renderWork, slug } from './work.js';
+import { mountServices } from './services.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const img = (name) => `/work/${name}.webp`;
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ───────── Work: two cards per row ───────── */
 const work = renderWork($('#cases'), { reduced });
 
-/* ───────── Services: hovering or focusing a row swaps the preview ───────── */
-$('#servicesList').innerHTML = services
-  .map((s, i) => `<li><button type="button" class="svc${i === 0 ? ' is-on' : ''}" data-i="${i}"><span class="svc__title">${s.title}</span><span class="svc__text">${s.text}</span></button></li>`)
-  .join('');
-const frame = $('.services__frame');
-frame.innerHTML = services
-  .map((s, i) => `<img class="${s.phone ? 'is-phone' : ''}${i === 0 ? ' is-on' : ''}" src="${img(s.shot)}" alt="" loading="lazy" decoding="async" />`)
-  .join('');
-const caption = $('#servicesPreview figcaption');
-const setService = (i) => {
-  $$('.svc').forEach((b, j) => b.classList.toggle('is-on', j === i));
-  $$('img', frame).forEach((im, j) => im.classList.toggle('is-on', j === i));
-  caption.textContent = `From ${services[i].from}`;
-};
-setService(0);
-$$('.svc').forEach((b) => {
-  const i = +b.dataset.i;
-  b.addEventListener('mouseenter', () => setService(i));
-  b.addEventListener('focus', () => setService(i));
-  b.addEventListener('click', () => setService(i));
-});
+/* ───────── Services: pinned, scroll highlights one service at a time ───────── */
+mountServices($('#services'), { reduced });
 
 /* ───────── Process: the line fills as the section scrolls past ───────── */
 $('#steps').insertAdjacentHTML(
