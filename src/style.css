@@ -185,6 +185,9 @@ h2 { font-size: clamp(2rem, 4vw, 2.5rem); text-wrap: balance; }
 .wcard__line { margin-top: 4px; max-width: 46ch; color: var(--ink-700); }
 .wcard .chips { margin-top: 8px; }
 .wcard--next .btn { justify-self: start; margin-top: 12px; }
+/* When the projects fill whole rows, the closing card spans the row instead of sitting alone. */
+.wcard--wide { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; align-items: center; }
+.wcard--wide .wcard__body { padding-left: clamp(0px, 3vw, 48px); }
 .wcard:hover .shot--web { transform: translateY(-6px); }
 .wcard:hover .shot--phone { transform: translateY(-14px); }
 .wcard:hover .turn-tile { transform: rotate(45deg) scale(0.875); background: var(--terra); }
@@ -281,6 +284,7 @@ h2 { font-size: clamp(2rem, 4vw, 2.5rem); text-wrap: balance; }
   font-weight: 600; font-size: 25vw; line-height: 0.78; letter-spacing: -0.04em;
   color: var(--ink-elevated);
 }
+.footer__word::before { content: attr(data-word); }
 .footer__legal { padding-block: 16px 24px; font-size: 13px; color: var(--ink-300); }
 
 /* ───────── Responsive ───────── */
@@ -329,6 +333,8 @@ h2 { font-size: clamp(2rem, 4vw, 2.5rem); text-wrap: balance; }
   .services__head { margin-bottom: 16px; }
   .media { border-radius: var(--radius-lg); }
   .wgrid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .wcard--wide { grid-template-columns: minmax(0, 1fr); }
+  .wcard--wide .wcard__body { padding-left: 0; }
   .shot--web { width: 80%; left: 5%; top: 8%; border-radius: 6px; }
   .shot--phone { width: 26%; right: 5%; top: 26%; border-width: 3px; border-radius: 12px; }
   .media--phones .shot--p0 { left: 12%; width: 36%; }

@@ -4,13 +4,16 @@
 import { projects } from './data.js';
 
 const img = (name) => `/work/${name}.webp`;
+// Each screenshot has a half-size copy (-640 for web, -300 for phones) so phones download less.
+const webSet = (n) => `srcset="/work/${n}-640.webp 640w, ${img(n)} 1280w" sizes="(max-width: 760px) 90vw, 44vw"`;
+const phoneSet = (n) => `srcset="/work/${n}-300.webp 300w, ${img(n)} 600w" sizes="(max-width: 760px) 34vw, 15vw"`;
 export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 const next = projects.length + 1;
 
 const media = (p) => `
   <figure class="media wcard__media${p.web ? '' : ' media--phones'}">
-    ${p.web ? `<img class="shot shot--web" src="${img(p.web)}" alt="${p.name} on the web" width="1280" height="800" loading="lazy" decoding="async" />` : ''}
-    ${p.phones.map((ph, i) => `<img class="shot shot--phone shot--p${i}" src="${img(ph)}" alt="${p.name} mobile app" width="600" height="1298" loading="lazy" decoding="async" />`).join('')}
+    ${p.web ? `<img class="shot shot--web" src="${img(p.web)}" ${webSet(p.web)} alt="${p.name} on the web" width="1280" height="800" loading="lazy" decoding="async" />` : ''}
+    ${p.phones.map((ph, i) => `<img class="shot shot--phone shot--p${i}" src="${img(ph)}" ${phoneSet(ph)} alt="${p.name} mobile app" width="600" height="1298" loading="lazy" decoding="async" />`).join('')}
   </figure>`;
 const chips = (p) => `<ul class="chips" aria-label="Delivered">${p.surfaces.map((s) => `<li>${s}</li>`).join('')}</ul>`;
 
@@ -32,7 +35,7 @@ export function render(root, { reduced = false } = {}) {
               ${chips(p)}
             </div>
           </article>`).join('')}
-        <article class="wcard wcard--next" data-reveal style="--d:${(projects.length % 2) * 90}ms">
+        <article class="wcard wcard--next${projects.length % 2 === 0 ? ' wcard--wide' : ''}" data-reveal style="--d:${(projects.length % 2) * 90}ms">
           <div class="next-box wcard__media" aria-hidden="true"><span>${next}</span></div>
           <div class="wcard__body">
             <div class="wcard__title"><h3>Your business could be number ${next}</h3></div>

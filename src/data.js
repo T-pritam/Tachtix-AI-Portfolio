@@ -51,18 +51,7 @@ export const projects = [
     phones: ['tach-phone', 'tach-2-phone'],
   },
   {
-    name: 'SK Car Lounge',
-    sector: 'Pre-owned luxury cars',
-    place: 'Hyderabad, India',
-    line: 'A showroom buyers can walk through from their phone.',
-    built: ['Inventory with filters and compare', '360° car viewer and 3D hero', 'EMI calculator and viewing bookings'],
-    surfaces: ['Website'],
-    brand: '#1b1915',
-    web: 'sk-car-lounge-web',
-    phones: ['sk-car-lounge-phone'],
-  },
-  {
-    name: 'Build Cafe',
+    name: '5th Element Cafe',
     sector: 'Café',
     place: 'India',
     line: 'Guests order from the table and the kitchen gets it straight away.',
@@ -125,12 +114,12 @@ export const services = [
   { title: 'Backends and realtime', text: 'The server side that handles orders, payments and live order status.', shot: 'urban-nawab-web', from: 'Urban Nawab' },
   { title: 'AI features', text: 'Reading resumes, matching candidates and chat assistants.', shot: 'staffkey-web', from: 'Staffkey' },
   { title: 'Payments and wallets', text: 'Razorpay checkout, in-app wallets and loyalty coins, WhatsApp alerts.', shot: 'maison-de-build-phone', from: 'Maison de Build', phone: true },
-  { title: 'Kiosks and hardware', text: 'Kitchen screens, Bluetooth gates and lockers, self-service kiosks.', shot: 'kitchen-display-web', from: 'Build Cafe' },
+  { title: 'Kiosks and hardware', text: 'Kitchen screens, Bluetooth gates and lockers, self-service kiosks.', shot: 'kitchen-display-web', from: '5th Element Cafe' },
 ];
 
 // The numbers band below the hero. Each number is built from tiles (src/stats/build.js).
 export const stats = [
-  { value: 9, label: 'products in daily use' },
+  { value: 8, label: 'products in daily use' },
   { value: 26, label: 'codebases written and maintained' },
   { value: 3, label: 'countries: India, Oman and Australia' },
 ];

@@ -8,11 +8,11 @@ import {
 
 const SCREENS = [
   ['urban-nawab-web', 'web', 'Urban Nawab'], ['tach-phone', 'phone', 'Tach'],
-  ['sk-car-lounge-web', 'web', 'SK Car Lounge'], ['fifth-element-phone', 'phone', 'Build Cafe'],
+  ['kitchen-display-web', 'web', '5th Element Cafe'], ['fifth-element-phone', 'phone', '5th Element Cafe'],
   ['album-web', 'web', 'Album Hotels'], ['maison-de-build-phone', 'phone', 'Maison de Build'],
   ['aem-web', 'web', 'AEM Energy'], ['urban-nawab-phone', 'phone', 'Urban Nawab'],
-  ['fifth-element-web', 'web', 'Build Cafe'], ['tach-2-phone', 'phone', 'Tach'],
-  ['truviews-web', 'web', 'Truviews'], ['sk-car-lounge-phone', 'phone', 'SK Car Lounge'],
+  ['fifth-element-web', 'web', '5th Element Cafe'], ['tach-2-phone', 'phone', 'Tach'],
+  ['truviews-web', 'web', 'Truviews'], ['truviews-phone', 'phone', 'Truviews'],
   ['staffkey-web', 'web', 'Staffkey'], ['aem-phone', 'phone', 'AEM Energy'],
   ['maison-de-build-web', 'web', 'Maison de Build'], ['album-phone', 'phone', 'Album Hotels'],
 ];

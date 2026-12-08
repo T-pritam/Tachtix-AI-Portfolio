@@ -30,7 +30,7 @@ export function mountServices(section, { reduced = false } = {}) {
       </button>
     </li>`).join('');
   frame.innerHTML = services
-    .map((s) => `<img class="${s.phone ? 'is-phone' : ''}" src="/work/${s.shot}.webp" alt="" loading="lazy" decoding="async" />`)
+    .map((s) => `<img class="${s.phone ? 'is-phone' : ''}" src="/work/${s.shot}.webp" srcset="/work/${s.shot}-${s.phone ? 300 : 640}.webp ${s.phone ? 300 : 640}w, /work/${s.shot}.webp ${s.phone ? 600 : 1280}w" sizes="${s.phone ? '(max-width: 760px) 40vw, 18vw' : '(max-width: 760px) 90vw, 45vw'}" alt="" loading="lazy" decoding="async" />`)
     .join('');
   const items = [...list.querySelectorAll('.svc')];
   const shots = [...frame.children];
