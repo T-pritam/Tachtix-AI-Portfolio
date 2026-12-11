@@ -8,7 +8,6 @@ const img = (name) => `/work/${name}.webp`;
 const webSet = (n) => `srcset="/work/${n}-640.webp 640w, ${img(n)} 1280w" sizes="(max-width: 760px) 90vw, 44vw"`;
 const phoneSet = (n) => `srcset="/work/${n}-300.webp 300w, ${img(n)} 600w" sizes="(max-width: 760px) 34vw, 15vw"`;
 export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-const next = projects.length + 1;
 
 const media = (p) => `
   <figure class="media wcard__media${p.web ? '' : ' media--phones'}">
@@ -22,7 +21,7 @@ export function render(root, { reduced = false } = {}) {
     <div class="wrap">
       <div class="work__head">
         <h2>Selected work</h2>
-        <p class="label">${projects.length} products in daily use</p>
+        <p class="label">India, Oman and Australia</p>
       </div>
       <div class="wgrid">
         ${projects.map((p, i) => `
@@ -36,9 +35,9 @@ export function render(root, { reduced = false } = {}) {
             </div>
           </article>`).join('')}
         <article class="wcard wcard--next${projects.length % 2 === 0 ? ' wcard--wide' : ''}" data-reveal style="--d:${(projects.length % 2) * 90}ms">
-          <div class="next-box wcard__media" aria-hidden="true"><span>${next}</span></div>
+          <div class="next-box wcard__media" aria-hidden="true"><span class="next-box__tile"></span></div>
           <div class="wcard__body">
-            <div class="wcard__title"><h3>Your business could be number ${next}</h3></div>
+            <div class="wcard__title"><h3>Your business could be next</h3></div>
             <p class="wcard__line">Tell us what slows your team down and we’ll sketch out what we would build.</p>
             <a class="btn btn--secondary" href="#contact">Start a project</a>
           </div>

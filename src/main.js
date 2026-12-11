@@ -1,5 +1,5 @@
 import './style.css';
-import { site, process, tools, stats } from './data.js';
+import { site, process, tools } from './data.js';
 import { render as renderWork, slug } from './work.js';
 import { mountServices } from './services.js';
 
@@ -35,13 +35,6 @@ $('#mail').href = `mailto:${site.email}`;
 $('#mail').textContent = site.email;
 $('#loc').textContent = site.location;
 $('#year').textContent = new Date().getFullYear();
-
-/* ───────── Stats: real text first; tiles are drawn over it when WebGL is ready ───────── */
-$('#stats').innerHTML = `
-  <div class="wrap stats__row">
-    <canvas class="stats__canvas" aria-hidden="true"></canvas>
-    ${stats.map((s) => `<div class="stat"><span class="stat__num" data-value="${s.value}">${s.value}</span><p class="stat__label">${s.label}</p></div>`).join('')}
-  </div>`;
 
 /* ───────── Navigation ───────── */
 const nav = $('#nav');
@@ -98,14 +91,5 @@ const startHero = () =>
     )
     .catch(() => stage.classList.add('is-fallback'));
 
-const startStats = () =>
-  import('./stats/build.js')
-    .then((m) => m.mount($('.stats__row'), { reduced }))
-    .catch(() => $('.stats__row').classList.remove('is-live'));
-
 const idle = (fn, t) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: t }) : setTimeout(fn, 300));
 idle(startHero, 1200);
-// The stats scene loads when the row is about to scroll into view.
-new IntersectionObserver((entries, o) => {
-  if (entries[0].isIntersecting) { o.disconnect(); startStats(); }
-}, { rootMargin: '400px 0px' }).observe($('.stats__row'));

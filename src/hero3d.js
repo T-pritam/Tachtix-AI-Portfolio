@@ -8,13 +8,14 @@ import {
 
 const SCREENS = [
   ['urban-nawab-web', 'web', 'Urban Nawab'], ['tach-phone', 'phone', 'Tach'],
-  ['kitchen-display-web', 'web', '5th Element Cafe'], ['fifth-element-phone', 'phone', '5th Element Cafe'],
-  ['album-web', 'web', 'Album Hotels'], ['maison-de-build-phone', 'phone', 'Maison de Build'],
-  ['aem-web', 'web', 'AEM Energy'], ['urban-nawab-phone', 'phone', 'Urban Nawab'],
-  ['fifth-element-web', 'web', '5th Element Cafe'], ['tach-2-phone', 'phone', 'Tach'],
-  ['truviews-web', 'web', 'Truviews'], ['truviews-phone', 'phone', 'Truviews'],
-  ['staffkey-web', 'web', 'Staffkey'], ['aem-phone', 'phone', 'AEM Energy'],
-  ['maison-de-build-web', 'web', 'Maison de Build'], ['album-phone', 'phone', 'Album Hotels'],
+  ['ira-web', 'web', 'IRA Hospitality'], ['hls-sip-phone', 'phone', 'Him Life School'],
+  ['kitchen-display-web', 'web', '5th Element Cafe'], ['maison-de-build-phone', 'phone', 'Maison de Build'],
+  ['plotcity-web', 'web', 'PlotCity'], ['fifth-element-phone', 'phone', '5th Element Cafe'],
+  ['album-web', 'web', 'Album Hotels'], ['ira-phone', 'phone', 'IRA Hospitality'],
+  ['sk-car-lounge-web', 'web', 'SK Car Lounge'], ['urban-nawab-phone', 'phone', 'Urban Nawab'],
+  ['hls-web', 'web', 'Him Life School'], ['tach-2-phone', 'phone', 'Tach'],
+  ['staffkey-web', 'web', 'Staffkey'], ['truviews-phone', 'phone', 'Truviews'],
+  ['aem-web', 'web', 'AEM Energy'], ['sk-car-lounge-phone', 'phone', 'SK Car Lounge'],
 ];
 
 const vert = /* glsl */ `

@@ -30,6 +30,17 @@ export const projects = [
     phones: ['urban-nawab-phone'],
   },
   {
+    name: 'IRA Hospitality',
+    sector: 'Hospitality studio',
+    place: 'Hyderabad, India',
+    line: 'The studio edits its projects, jobs and blog, and the site updates itself.',
+    built: ['Website with a draggable ring of work', 'Careers with resume upload', 'Admin that republishes the site on save'],
+    surfaces: ['Website', 'Admin web', 'API'],
+    brand: '#2a1d14',
+    web: 'ira-web',
+    phones: ['ira-phone'],
+  },
+  {
     name: 'Maison de Build',
     sector: 'Premium gym',
     place: 'India',
@@ -49,6 +60,17 @@ export const projects = [
     surfaces: ['Customer app', 'Vendor app', 'Rider app', 'Admin web'],
     brand: '#d92748',
     phones: ['tach-phone', 'tach-2-phone'],
+  },
+  {
+    name: 'PlotCity',
+    sector: 'Villa plots',
+    place: 'Hyderabad, India',
+    line: 'Buyers book a site visit, and the sales team sees every lead.',
+    built: ['Landing page with site-visit booking', 'Leads dashboard with follow-up status', 'Visitor and conversion analytics'],
+    surfaces: ['Website', 'Admin web'],
+    brand: '#1c1c1c',
+    web: 'plotcity-web',
+    phones: ['plotcity-phone'],
   },
   {
     name: '5th Element Cafe',
@@ -71,6 +93,28 @@ export const projects = [
     brand: '#3d0a0c',
     web: 'album-web',
     phones: ['album-phone'],
+  },
+  {
+    name: 'Him Life School',
+    sector: 'CA exam mentoring',
+    place: 'India',
+    line: 'Students who failed CA book a free call with a mentor.',
+    built: ['Story-led site with scroll scenes', 'Ad landing page with call booking', 'Leads stored in Redis and Google Sheets'],
+    surfaces: ['Website', 'Landing page', 'Lead pipeline'],
+    brand: '#0d1b2e',
+    web: 'hls-web',
+    phones: ['hls-phone', 'hls-sip-phone'],
+  },
+  {
+    name: 'SK Car Lounge',
+    sector: 'Pre-owned luxury cars',
+    place: 'Hyderabad, India',
+    line: 'A showroom buyers can walk through from their phone.',
+    built: ['Inventory with filters and compare', '360° car viewer and 3D hero', 'EMI calculator and viewing bookings'],
+    surfaces: ['Website'],
+    brand: '#1b1915',
+    web: 'sk-car-lounge-web',
+    phones: ['sk-car-lounge-phone'],
   },
   {
     name: 'Truviews',
@@ -115,13 +159,6 @@ export const services = [
   { title: 'AI features', text: 'Reading resumes, matching candidates and chat assistants.', shot: 'staffkey-web', from: 'Staffkey' },
   { title: 'Payments and wallets', text: 'Razorpay checkout, in-app wallets and loyalty coins, WhatsApp alerts.', shot: 'maison-de-build-phone', from: 'Maison de Build', phone: true },
   { title: 'Kiosks and hardware', text: 'Kitchen screens, Bluetooth gates and lockers, self-service kiosks.', shot: 'kitchen-display-web', from: '5th Element Cafe' },
-];
-
-// The numbers band below the hero. Each number is built from tiles (src/stats/build.js).
-export const stats = [
-  { value: 8, label: 'products in daily use' },
-  { value: 26, label: 'codebases written and maintained' },
-  { value: 3, label: 'countries: India, Oman and Australia' },
 ];
 
 export const process = [
