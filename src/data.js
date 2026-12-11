@@ -16,7 +16,7 @@ export const site = {
   name: 'Tachtix',
   // TODO: replace with the real contact address before going live.
   email: 'hello@example.com',
-  location: 'Based in India, with clients in India, Oman and Australia',
+  location: 'Based in India, with clients in India, Oman, Australia and the US',
 };
 
 export const projects = [
@@ -45,6 +45,20 @@ export const projects = [
     phones: ['ira-phone'],
     more: ['ira-admin-web', 'ira-admin-2-web'],
     morePhones: ['ira-admin-phone'],
+  },
+  {
+    name: 'Route101',
+    group: 'Commerce',
+    sector: 'Editorial shopping',
+    place: 'United States',
+    line: 'Readers shop the clothes and products inside the stories they read.',
+    built: ['Shoppable stories, reviews and clips', 'Brand shop with product pages', 'Creator tools to write and publish'],
+    surfaces: ['Website', 'Mobile web', 'Creator tools'],
+    brand: '#111111',
+    web: 'route101-web',
+    phones: ['route101-phone'],
+    more: ['route101-2-web', 'route101-3-web'],
+    morePhones: ['route101-2-phone', 'route101-3-phone'],
   },
   {
     name: 'Maison de Build',

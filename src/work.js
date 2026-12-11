@@ -21,7 +21,7 @@ export function render(root, { reduced = false } = {}) {
     <div class="wrap">
       <div class="work__head">
         <h2>Selected work</h2>
-        <p class="label">India, Oman and Australia</p>
+        <p class="label">India, Oman, Australia and the US</p>
       </div>
       <div class="wgrid">
         ${projects.map((p, i) => `

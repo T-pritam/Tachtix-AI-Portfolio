@@ -61,7 +61,7 @@ desktop.addEventListener('change', (e) => e.matches && !menu.hidden && setMenu(f
 // ---------- Contact and footer details ----------
 $$('[data-email]').forEach((a) => { a.href = `mailto:${email}`; a.textContent = email; });
 $$('[data-mail]').forEach((a) => { a.href = `mailto:${email}?subject=${encodeURIComponent('A new project')}`; });
-$('[data-copy]').textContent = `© ${year} Tachtix. Based in India, with clients in India, Oman and Australia.`;
+$('[data-copy]').textContent = `© ${year} Tachtix. Based in India, with clients in India, Oman, Australia and the US.`;
 
 // ---------- Scrolling to a chapter (rail, light table) ----------
 let jumping = false;
