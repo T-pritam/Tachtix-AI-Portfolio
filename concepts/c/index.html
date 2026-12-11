@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Concept C: Light table | Tachtix</title>
+    <meta name="description" content="Tachtix builds apps, websites and back offices for restaurants, hotels, gyms, schools and showrooms in India, Oman and Australia." />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/GeneralSans-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/GeneralSans-400.woff2" as="font" type="font/woff2" crossorigin />
+    <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.add('ready'); }, 2500);</script>
+    <link rel="stylesheet" href="/concepts/c/c.css" />
+    <script type="module" src="/concepts/c/c.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to the work</a>
+
+    <header class="top" data-top>
+      <div class="top__in wrap wrap--wide">
+        <a class="top__logo" href="#top" aria-label="Tachtix, back to top">
+          <img src="/brand/tachtix-lockup-a-primary.svg" alt="Tachtix" width="266" height="60" />
+        </a>
+        <nav class="top__nav" aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="btn btn--primary top__cta" href="#contact"><span class="tile" aria-hidden="true"></span>Start a project</a>
+        <button class="top__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
+          <span class="sr-only">Menu</span><span class="top__bars" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="menu" id="menu" data-menu hidden>
+        <nav class="menu__nav wrap" aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+          <a class="btn btn--primary menu__cta" href="#contact"><span class="tile" aria-hidden="true"></span>Start a project</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__copy wrap wrap--wide">
+          <h1 class="hero__title" id="hero-title" data-split>The screens our clients&rsquo; customers use every day</h1>
+          <div class="hero__side">
+            <p class="hero__lead" data-rise>We build apps, websites and back offices for restaurants, hotels, gyms, schools and showrooms in India, Oman and Australia.</p>
+            <div class="hero__actions" data-rise>
+              <a class="btn btn--primary" href="#contact"><span class="tile" aria-hidden="true"></span>Start a project</a>
+              <a class="quiet" href="#work">See the work</a>
+            </div>
+          </div>
+        </div>
+        <div class="table" data-table>
+          <p class="sr-only" id="table-help">A moving row of screens from our projects. Drag it sideways, or choose a screen to jump to its project.</p>
+          <div class="table__track" data-track aria-describedby="table-help"></div>
+        </div>
+      </section>
+
+      <section class="work" id="work" aria-labelledby="work-title">
+        <div class="work__head wrap wrap--wide">
+          <h2 id="work-title">The work</h2>
+          <p>One project at a time, with screens from the real products. Pick a name from the list to jump to it.</p>
+        </div>
+        <div class="work__grid wrap wrap--wide">
+          <nav class="rail" aria-label="Projects" data-rail><ol class="rail__list"></ol></nav>
+          <div class="chapters" data-chapters></div>
+          <div class="stage" data-stage></div>
+        </div>
+      </section>
+
+      <section class="services" id="services" aria-labelledby="services-title">
+        <div class="wrap wrap--wide">
+          <div class="sec-head">
+            <h2 id="services-title">What we build</h2>
+            <p>One team for the app, the website and the server behind them.</p>
+          </div>
+          <ul class="svc" data-services></ul>
+        </div>
+      </section>
+
+      <section class="how" aria-labelledby="how-title">
+        <div class="wrap wrap--wide">
+          <div class="sec-head">
+            <h2 id="how-title">How we work</h2>
+            <p>The same four steps on every project, from the first visit to the day after launch.</p>
+          </div>
+          <div class="steps-box">
+            <span class="steps__line" aria-hidden="true"><span class="steps__fill" data-fill></span></span>
+            <ol class="steps" data-steps></ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact__in wrap wrap--wide">
+          <div class="contact__copy">
+            <h2 id="contact-title">Tell us how your business runs today</h2>
+            <p class="contact__lead">Write a few lines about your shop, kitchen, hotel or class. We will reply with questions, then a plan.</p>
+            <a class="contact__email" data-email></a>
+            <div><a class="btn btn--primary" data-mail><span class="tile" aria-hidden="true"></span>Start a project</a></div>
+          </div>
+        </div>
+        <div class="peek" aria-hidden="true"><div class="peek__lane" data-peek></div></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="foot__in wrap wrap--wide">
+        <img class="foot__logo" src="/brand/tachtix-lockup-b-mono-paper.svg" alt="Tachtix" width="251" height="44" loading="lazy" />
+        <nav class="foot__nav" aria-label="Footer">
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+          <a data-email></a>
+        </nav>
+        <p class="foot__desc">AI-led technology services and products</p>
+        <p class="foot__copy" data-copy></p>
+      </div>
+    </footer>
+  </body>
+</html>

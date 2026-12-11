@@ -27,3 +27,7 @@ All copy — projects, services, process, tools and contact details — lives in
 - `src/services.js` — "What we take on": pins while scrolling and highlights one service at a time
 - `src/work.js` — the projects section: two cards per row, with a scroll reveal and a hover lift
 - `public/work/` — project screenshots (WebP, `<project>-web` 1280px wide, `<project>-phone` 600px wide)
+
+## Design concepts (review)
+
+`/concepts/` holds three design directions built on the same content, for the client to choose from: A Field, B Index, C Light table. They are hidden from search (`noindex`, and disallowed in robots.txt). Shared tokens and helpers are in `concepts/shared/`; each concept lives in its own folder. `vite.config.js` lists every page.

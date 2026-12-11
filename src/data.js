@@ -7,6 +7,8 @@
 //   line     one sentence, under 12 words: the result, in the client's terms
 //   built    exactly three items, each under 7 words
 //   surfaces the apps and sites we delivered
+//   group    which filter the project sits under on the concept pages
+//   more     optional extra web screens (e.g. an admin panel); morePhones the same for phone screens
 //   brand    the client's own brand colour (kept for reference; panels are neutral per the brand kit)
 //   web / phones  screenshots in /public/work
 
@@ -20,6 +22,7 @@ export const site = {
 export const projects = [
   {
     name: 'Urban Nawab',
+    group: 'Food and hospitality',
     sector: 'Restaurant',
     place: 'Muscat, Oman',
     line: 'A bilingual menu and a back office that closes the day’s books.',
@@ -31,6 +34,7 @@ export const projects = [
   },
   {
     name: 'IRA Hospitality',
+    group: 'Food and hospitality',
     sector: 'Hospitality studio',
     place: 'Hyderabad, India',
     line: 'The studio edits its projects, jobs and blog, and the site updates itself.',
@@ -39,9 +43,12 @@ export const projects = [
     brand: '#2a1d14',
     web: 'ira-web',
     phones: ['ira-phone'],
+    more: ['ira-admin-web', 'ira-admin-2-web'],
+    morePhones: ['ira-admin-phone'],
   },
   {
     name: 'Maison de Build',
+    group: 'Fitness and learning',
     sector: 'Premium gym',
     place: 'India',
     line: 'Members use one app for the gate, their locker and the café.',
@@ -53,6 +60,7 @@ export const projects = [
   },
   {
     name: 'Tach',
+    group: 'Commerce',
     sector: 'Quick commerce',
     place: 'Hyderabad, India',
     line: 'Groceries and food at the door in 21 minutes.',
@@ -63,6 +71,7 @@ export const projects = [
   },
   {
     name: 'PlotCity',
+    group: 'Property and home',
     sector: 'Villa plots',
     place: 'Hyderabad, India',
     line: 'Buyers book a site visit, and the sales team sees every lead.',
@@ -71,9 +80,12 @@ export const projects = [
     brand: '#1c1c1c',
     web: 'plotcity-web',
     phones: ['plotcity-phone'],
+    more: ['plotcity-admin-web', 'plotcity-admin-3-web'],
+    morePhones: ['plotcity-admin-phone'],
   },
   {
     name: '5th Element Cafe',
+    group: 'Food and hospitality',
     sector: 'Café',
     place: 'India',
     line: 'Guests order from the table and the kitchen gets it straight away.',
@@ -85,6 +97,7 @@ export const projects = [
   },
   {
     name: 'Album Hotels',
+    group: 'Food and hospitality',
     sector: 'Hotel group',
     place: 'India',
     line: 'The group site, four hotel brands and each property run on one system.',
@@ -96,6 +109,7 @@ export const projects = [
   },
   {
     name: 'Him Life School',
+    group: 'Fitness and learning',
     sector: 'CA exam mentoring',
     place: 'India',
     line: 'Students who failed CA book a free call with a mentor.',
@@ -103,10 +117,12 @@ export const projects = [
     surfaces: ['Website', 'Landing page', 'Lead pipeline'],
     brand: '#0d1b2e',
     web: 'hls-web',
-    phones: ['hls-phone', 'hls-sip-phone'],
+    phones: ['hls-phone'],
+    morePhones: ['hls-sip-phone'],
   },
   {
     name: 'SK Car Lounge',
+    group: 'Commerce',
     sector: 'Pre-owned luxury cars',
     place: 'Hyderabad, India',
     line: 'A showroom buyers can walk through from their phone.',
@@ -118,6 +134,7 @@ export const projects = [
   },
   {
     name: 'Truviews',
+    group: 'Commerce',
     sector: 'Consumer reviews',
     place: 'India',
     line: 'People review local places and products and get points for it.',
@@ -129,6 +146,7 @@ export const projects = [
   },
   {
     name: 'Staffkey',
+    group: 'Food and hospitality',
     sector: 'Hospitality hiring',
     place: 'India',
     line: 'Hotels and restaurants find staff by role, experience and area.',
@@ -140,6 +158,7 @@ export const projects = [
   },
   {
     name: 'AEM Energy',
+    group: 'Property and home',
     sector: 'Home energy upgrades',
     place: 'Victoria, Australia',
     line: 'Homeowners find out which energy rebates they can claim.',

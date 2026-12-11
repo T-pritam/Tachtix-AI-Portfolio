@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Design concepts | Tachtix</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/GeneralSans-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/concepts/shared/base.css" />
+    <style>
+      .pick { padding-block: 48px 96px; }
+      .pick header { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 64px; }
+      .pick header img { height: 44px; width: auto; }
+      .pick h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); max-width: 18ch; }
+      .pick .lead { margin-top: 16px; max-width: 56ch; font-size: 20px; line-height: 1.5; color: var(--slate); }
+      .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 56px; }
+      .card { display: grid; gap: 16px; align-content: start; }
+      .card__img { aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-xl); background: var(--ink-050); border: 1px solid var(--bone); }
+      .card__img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 600ms var(--ease-expo); }
+      .card:hover .card__img img { transform: scale(1.03); }
+      .card h2 { display: flex; align-items: center; gap: 12px; font-size: 28px; }
+      .card h2 .tile { transition: transform 300ms var(--ease-in-out), background-color 300ms; }
+      .card:hover h2 .tile { transform: rotate(45deg); background: var(--terra); }
+      .card p { color: var(--ink-700); max-width: 40ch; }
+      .card dl { display: grid; gap: 4px; font-size: 15px; color: var(--slate); }
+      .card dt { font-weight: 500; color: var(--ink); }
+      @media (max-width: 900px) { .cards { grid-template-columns: minmax(0, 1fr); gap: 48px; } }
+    </style>
+  </head>
+  <body>
+    <main class="wrap pick">
+      <header>
+        <img src="/brand/tachtix-lockup-a-primary.svg" alt="Tachtix" width="266" height="60" />
+        <a class="btn btn--ghost" href="/">Current site</a>
+      </header>
+      <h1>Three directions for the new site</h1>
+      <p class="lead">Each one is a working page with the real projects. Open them on a laptop and on your phone, then tell us which one to take forward and what to change.</p>
+      <div class="cards">
+        <a class="card" href="/concepts/a/">
+          <div class="card__img"><img src="/concepts/previews/a.webp" alt="" width="1280" height="800" /></div>
+          <h2><span class="tile"></span>A. Field</h2>
+          <p>The brand's tiles become the page. The hero is a field of tiles that turn as you move over it, and the work is a wall of screens you can filter and open.</p>
+          <dl><dt>Feels</dt><dd>Light, crafted, unmistakably Tachtix</dd></dl>
+        </a>
+        <a class="card" href="/concepts/b/">
+          <div class="card__img"><img src="/concepts/previews/b.webp" alt="" width="1280" height="800" /></div>
+          <h2><span class="tile"></span>B. Index</h2>
+          <p>Dark and typographic. Big statements, and the work as a list of names; hover a name to see its screens follow your cursor, click to open it in place.</p>
+          <dl><dt>Feels</dt><dd>Confident, editorial, studio-like</dd></dl>
+        </a>
+        <a class="card" href="/concepts/c/">
+          <div class="card__img"><img src="/concepts/previews/c.webp" alt="" width="1280" height="800" /></div>
+          <h2><span class="tile"></span>C. Light table</h2>
+          <p>The product leads. A draggable table of real screens, then each project as a chapter where the screens change as you scroll, like a product launch page.</p>
+          <dl><dt>Feels</dt><dd>Calm, precise, product-first</dd></dl>
+        </a>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,91 @@
+/* Shared base for the design concepts: Tachtix brand tokens (brand kit v1), fonts, reset, buttons.
+   Each concept adds its own stylesheet on top. */
+
+@font-face { font-family: 'General Sans'; src: url('/fonts/GeneralSans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('/fonts/GeneralSans-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('/fonts/GeneralSans-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+
+:root {
+  --ink: #14110F;
+  --ink-700: #3A3532;
+  --slate: #6B655F;
+  --ink-300: #A39D95;
+  --ink-200: #C9C3B9;
+  --bone: #E6E0D6;
+  --ink-050: #F2EEE7;
+  --paper: #FAF7F2;
+  --white: #FFFFFF;
+  --terra-700: #7E2F1C;
+  --terra-600: #9A3C24;
+  --terra: #B5472B;
+  --terra-400: #C9664C;
+  --terra-300: #D9856B;
+  --terra-100: #F4DED5;
+  --dark-raise: #1E1A17;
+  --dark-line: #332E2A;
+
+  --font: 'General Sans', 'Archivo', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --pad: clamp(20px, 4vw, 48px);
+  --container: 1200px;
+  --wide: 1440px;
+  --r-sm: 4px; --r-md: 8px; --r-lg: 12px; --r-xl: 16px;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--paper); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 17px/1.6 var(--font);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; }
+::selection { background: var(--terra-100); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--terra); outline-offset: 3px; border-radius: var(--r-sm); }
+
+.wrap { width: 100%; max-width: calc(var(--container) + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }
+.wrap--wide { max-width: calc(var(--wide) + 2 * var(--pad)); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Buttons (brand kit: 44px tall, radius 8, terracotta primary) */
+.btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 48px; padding: 0 22px; border-radius: var(--r-md); border: 1px solid transparent;
+  font-weight: 500; font-size: 15px; white-space: nowrap; overflow: hidden;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+}
+.btn--primary { background: var(--terra); color: var(--paper); }
+.btn--primary:hover { background: var(--terra-600); }
+.btn--ghost { color: currentColor; border-color: currentColor; }
+.btn .tile { width: 9px; height: 9px; border-radius: 1.5px; background: currentColor; transition: transform 300ms var(--ease-in-out); }
+.btn:hover .tile { transform: rotate(45deg); }
+
+/* The brand tile, used as a small marker */
+.tile { display: inline-block; flex-shrink: 0; width: 12px; height: 12px; border-radius: 2px; background: var(--ink); }
+
+/* Concept switcher (review only) */
+.cswitch {
+  position: fixed; z-index: 90; left: 50%; bottom: 16px; transform: translateX(-50%);
+  display: flex; gap: 4px; padding: 4px; border-radius: 999px;
+  background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 500;
+}
+.cswitch a { padding: 6px 12px; border-radius: 999px; color: var(--ink-300); }
+.cswitch a:hover { color: var(--paper); }
+.cswitch a[aria-current] { background: var(--paper); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
