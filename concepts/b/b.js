@@ -1,5 +1,6 @@
 // Concept B: Index. Big type, a list of the work that opens in place, and a few quiet details.
 import { gsap, ScrollTrigger, smooth, reduced, projects, groups, services, process, tools, email, year, imgTag, switcher } from '../shared/kit.js';
+import { mountStats } from '../shared/stats.js';
 import { SplitText } from 'gsap/SplitText';
 
 gsap.registerPlugin(SplitText);
@@ -13,6 +14,7 @@ const lenis = smooth();
 const EXPO = 'expo.out';
 
 switcher('b');
+mountStats(document.getElementById('stats'), { reduced, ink: '#FAF7F2', turn: '#C9664C' });
 
 // ---------- Static content ----------
 $$('[data-email]').forEach((a) => { a.textContent = email; a.href = `mailto:${email}`; });

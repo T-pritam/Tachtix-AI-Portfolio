@@ -1,0 +1,16 @@
+/* Studio numbers band (same as the main site). Concepts recolour it with the three variables. */
+.stats { --stats-ink: var(--ink); --stats-label: var(--ink-700); --stats-line: var(--bone); padding-block: clamp(48px, 7vw, 96px); border-block: 1px solid var(--stats-line); }
+.stats__row { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; touch-action: pan-y; }
+.stats__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.stat { position: relative; display: grid; align-content: start; gap: 20px; }
+.stat + .stat { padding-left: 32px; border-left: 1px solid var(--stats-line); }
+.stat__num { display: block; height: clamp(120px, 14vw, 200px); font-weight: 600; font-size: clamp(120px, 14vw, 200px); line-height: 0.95; letter-spacing: -0.04em; color: var(--stats-ink); transition: color 0.3s; }
+.is-live .stat__num { color: transparent; user-select: none; }
+.stat__label { margin: 0; font-size: 17px; line-height: 1.45; color: var(--stats-label); max-width: 24ch; }
+@media (max-width: 760px) {
+  .stats__row { gap: 12px; }
+  .stat { gap: 12px; }
+  .stat + .stat { padding-left: 12px; }
+  .stat__num { height: 72px; font-size: 72px; }
+  .stat__label { font-size: 13px; }
+}

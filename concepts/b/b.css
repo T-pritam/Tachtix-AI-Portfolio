@@ -1,4 +1,5 @@
 @import '../shared/base.css';
+@import '../shared/stats.css';
 /* Concept B: Index. Editorial and typographic, on the brand's dark ground. */
 
 :root {
@@ -404,3 +405,6 @@ html, body { background: var(--ground); color: var(--paper); }
   .js .step:not(.is-on) { opacity: 1; }
   .js .steps__fill { transform: none; }
 }
+
+/* Numbers band on the dark ground */
+.stats { --stats-ink: var(--paper); --stats-label: var(--mute); --stats-line: var(--line); }

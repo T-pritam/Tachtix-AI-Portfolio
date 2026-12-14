@@ -1,5 +1,6 @@
 // Concept A: Field. The brand's tile system as the interface.
 import { gsap, ScrollTrigger, smooth, reduced, services, process, email, year, imgTag, switcher } from '../shared/kit.js';
+import { mountStats } from '../shared/stats.js';
 import { SplitText } from 'gsap/SplitText';
 import { createField } from './field.js';
 import { initWall } from './wall.js';
@@ -7,6 +8,7 @@ import { initWall } from './wall.js';
 gsap.registerPlugin(SplitText);
 smooth();
 switcher('a');
+mountStats(document.getElementById('stats'), { reduced });
 
 // Contact details and year
 const mailto = `mailto:${email}?subject=${encodeURIComponent('New project')}`;

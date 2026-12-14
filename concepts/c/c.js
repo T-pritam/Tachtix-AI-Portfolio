@@ -1,12 +1,14 @@
 // Concept C: Light table. The real screens lead: a draggable table of screens in the hero,
 // then each project as a chapter with a sticky device stage that changes as you scroll.
 import { gsap, ScrollTrigger, smooth, reduced, projects, services, process, email, year, src, srcset, switcher } from '../shared/kit.js';
+import { mountStats } from '../shared/stats.js';
 import { SplitText } from 'gsap/SplitText';
 
 gsap.registerPlugin(SplitText);
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const lenis = smooth();
+mountStats(document.getElementById('stats'), { reduced });
 const expo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
 const desktop = window.matchMedia('(min-width: 900px)');
 

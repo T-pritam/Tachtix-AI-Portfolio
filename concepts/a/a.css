@@ -1,4 +1,5 @@
 @import '../shared/base.css';
+@import '../shared/stats.css';
 /* Concept A: Field. Paper page, Ink, one terracotta signal. The tile is the interface. */
 
 :root { --hdr: 72px; }

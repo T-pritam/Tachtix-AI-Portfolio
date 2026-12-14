@@ -7,12 +7,16 @@ import {
   C, TILE, clamp01, easeOut, easeInOut, fontReady, sampleText, createStage, createTiles, place,
   dispose, createLoop, onResize, mulberry,
 } from './tiles.js';
+import { Color } from 'three';
 
 const FLY = 1.15; // seconds each tile takes to land
 const FLIP = 0.65;
 const STAGGER = 0.3; // seconds between numbers
 
-export async function mount(row, { reduced = false } = {}) {
+// `ink` and `turn` recolour the tiles for dark pages (the design concepts); defaults are the brand's.
+export async function mount(row, { reduced = false, ink, turn } = {}) {
+  const base = ink ? new Color(ink) : C.ink;
+  const hot = turn ? new Color(turn) : C.terra;
   const canvas = row.querySelector('canvas');
   const slots = [...row.querySelectorAll('.stat__num')];
   await fontReady();
@@ -24,7 +28,7 @@ export async function mount(row, { reduced = false } = {}) {
   let startAt = 0;
   let started = reduced;
   const pointer = { x: 1e6, y: 1e6 };
-  const tint = C.ink.clone();
+  const tint = base.clone();
 
   const build = () => {
     const box = row.getBoundingClientRect();
@@ -80,6 +84,7 @@ export async function mount(row, { reduced = false } = {}) {
     });
     dispose(mesh);
     mesh = createTiles(tiles.length);
+    if (base !== C.ink) for (let i = 0; i < tiles.length; i++) mesh.setColorAt(i, base);
     stage.scene.add(mesh);
     row.classList.add('is-live');
     frame(performance.now());
@@ -123,7 +128,7 @@ export async function mount(row, { reduced = false } = {}) {
         s *= 1 - turn * 0.125; // the turned tile is 3.5 units, not 4
         x += turn * pitch * 0.12;
         y += turn * pitch * 0.12;
-        mesh.setColorAt(i, tint.copy(C.ink).lerp(C.terra, turn));
+        mesh.setColorAt(i, tint.copy(base).lerp(hot, turn));
       }
       place(mesh, i, x, y, z, d.rx * q, ry, rz, s);
     });

@@ -1,4 +1,5 @@
 @import '../shared/base.css';
+@import '../shared/stats.css';
 /* Concept C: Light table. Product first: the real screens lead, in Ink device frames on Paper. */
 
 :root {
