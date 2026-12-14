@@ -194,6 +194,13 @@ export const services = [
   { title: 'Kiosks and hardware', text: 'Kitchen screens, Bluetooth gates and lockers, self-service kiosks.', shot: 'kitchen-display-web', from: '5th Element Cafe' },
 ];
 
+// The numbers band under the work. Edit these when the studio's totals change.
+export const stats = [
+  { value: 13, label: 'products in daily use' },
+  { value: 31, label: 'codebases written and maintained' },
+  { value: 4, label: 'countries: India, Oman, Australia and the US' },
+];
+
 export const process = [
   { title: 'Discover', text: 'We sit with the owner and staff and note down how things work today.' },
   { title: 'Define', text: 'We agree on what gets built and how the data fits together before any design starts.' },
